@@ -9,7 +9,7 @@
         <tr>
             <td>
                 <a href="<?= site_url('Rembourserfrais/' . $fiche['idFiche']) ?>">
-                    <?= esc($fiche['dateModifFr']) ?>
+                    <?= esc($fiche['periodeFr']) ?>
                 </a>
             </td>
             <td>

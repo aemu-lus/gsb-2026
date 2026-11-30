@@ -80,8 +80,8 @@ class GsbModel extends Model
             ])
             ->join('utilisateur', 'fichefrais.idVisiteur = utilisateur.idUtilisateur')
             ->where('fichefrais.idEtat', $idEtat)
-            ->orderBy('fichefrais.annee', 'DESC')
-            ->orderBy('fichefrais.mois', 'DESC')
+            ->orderBy('fichefrais.annee', 'ASC')
+            ->orderBy('fichefrais.mois', 'ASC')
             ->orderBy('utilisateur.nom', 'ASC')
             ->get()
             ->getResultArray();
