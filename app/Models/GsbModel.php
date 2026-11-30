@@ -23,6 +23,7 @@ class GsbModel extends Model
     public function get_detail_utilisateur($id)
     {
         return $this->db->table('utilisateur')
+            ->select('idUtilisateur, nom, prenom, login')
             ->where('idUtilisateur', $id)
             ->get()
             ->getRowArray();
@@ -55,7 +56,7 @@ class GsbModel extends Model
     public function get_les_infos_ficheFrais($idFiche)
     {
         return $this->db->table('fichefrais')
-            ->select('fichefrais.idFiche, fichefrais.idEtat, fichefrais.dateModif, fichefrais.nbJustificatifs, fichefrais.montantValide, etatfrais.libelle')
+            ->select('fichefrais.idFiche, fichefrais.idVisiteur, fichefrais.idEtat, fichefrais.dateModif, fichefrais.nbJustificatifs, fichefrais.montantValide, etatfrais.libelle')
             ->join('etatfrais', 'fichefrais.idEtat = etatfrais.idetat')
             ->where('fichefrais.idFiche', $idFiche)
             ->get()

@@ -42,8 +42,9 @@ class Rembourserfrais extends BaseController
         }
         unset($fraisHF);
 
+        $getInfo = $this->gsb_model->get_detail_utilisateur($detailFiche['idVisiteur']);
         $data = [
-            'titre' => 'Détail de la fiche de frais',
+            'titre' => 'Détail de la fiche de frais de ' . $getInfo['nom'] . ' ' . $getInfo['prenom'],
             'sc_titre' => 'Fiche n°' . $idFiche,
             'fiche' => $detailFiche,
             'idFiche' => $idFiche,
@@ -76,8 +77,8 @@ class Rembourserfrais extends BaseController
         }
 
         if ($fiche['idEtat'] === 'VA') {
-            $this->gsb_model->maj_etat_fiche_frais($idFiche, 'CL');
-            return redirect()->to('Rembourserfiches')->with('succes', 'La fiche a bien été remboursée (état CL).');
+            $this->gsb_model->maj_etat_fiche_frais($idFiche, 'RB');
+            return redirect()->to('Rembourserfiches')->with('infos', 'La fiche a bien été remboursée.');
         }
 
         return redirect()->to('Rembourserfrais/' . $idFiche)->with('erreurs', 'Seule une fiche validée (VA) peut être remboursée.');
