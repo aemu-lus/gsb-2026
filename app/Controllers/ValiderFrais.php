@@ -7,6 +7,8 @@ use App\Libraries\Gsb_lib;
 
 class ValiderFrais extends BaseController
 {
+    protected Gsb_lib $gsb_lib;
+    protected GsbModel $gsb_model;
     function __construct()
     {
         helper(['url', 'form']);
@@ -16,8 +18,21 @@ class ValiderFrais extends BaseController
 
     function index()
     {
-        echo view('structures/page_entete');
-        echo view('en_travaux');
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/');
+        }
+
+    $data = [
+            'titre' => 'Validation des fiches de frais',
+            'sc_titre' => 'Validation des fiches de frais',
+        ];
+
+    return view('structures/page_entete')
+    //         . view('sommaire')
+    //         . view('structures/contenu_entete', $data)
+    //         . view('structures/souscontenu_entete', $data)
+            . view('en_travaux');
+    //         . view('structures/page_pied');
     }
 
     

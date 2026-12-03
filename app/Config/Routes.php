@@ -24,4 +24,4 @@ $routes->get('Rembourserfiches', 'Rembourserfiches::index');
 $routes->get('Rembourserfrais/(:segment)', 'Rembourserfrais::index/$1');
 $routes->post('Rembourserfrais/rembourser/(:segment)', 'Rembourserfrais::rembourser/$1');
 
-$routes->get('ValiderFrais', 'ValiderFrais::index');
+$routes->get('Validerfrais', 'Validerfrais::index');
