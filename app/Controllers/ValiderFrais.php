@@ -11,7 +11,7 @@ class ValiderFrais extends BaseController
     protected GsbModel $gsb_model;
     function __construct()
     {
-        helper(['url', 'form']);
+        helper(['url', 'form', 'html']);
         $this->gsb_lib = new Gsb_lib();
         $this->gsb_model = new GsbModel();
     }
