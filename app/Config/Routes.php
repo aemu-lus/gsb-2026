@@ -26,5 +26,5 @@ $routes->post('Rembourserfrais/rembourser/(:segment)', 'Rembourserfrais::rembour
 
 $routes->get('Validerfrais', 'Validerfrais::index');
 
-$routes->get('ChangerMdp', 'ChangerMdp::index');
-$routes->post('ChangerMdp/valider', 'ChangerMdp::valider');
+$routes->get('Changermdp', 'Changermdp::index');
+$routes->post('Changermdp/valider', 'Changermdp::valider');
