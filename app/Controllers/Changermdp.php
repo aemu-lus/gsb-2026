@@ -40,13 +40,13 @@ class Changermdp extends BaseController
             'txtNouveauMdp' => [
                 'rules' => [
                     'required',
-                    'min_length[15]',
+                    'min_length[12]',
                     'regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]',
                     'differs[txtAncienMdp]'
                 ],
                 'label' => 'Nouveau mot de passe',
                 'errors' => [
-                    'min_length' => 'Le nouveau mot de passe doit contenir au moins 15 caractères.',
+                    'min_length' => 'Le nouveau mot de passe doit contenir au moins 12 caractères.',
                     'regex_match' => 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial ($, !, @, etc.).',
                     'differs' => 'Le nouveau mot de passe ne peut pas être identique à l\'ancien.'
                 ]
@@ -64,8 +64,7 @@ class Changermdp extends BaseController
             return redirect()->back()->withInput()->with('validation', $this->validator);
         }
 
-        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idUtilisateur'));
-
+        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idUtilisateur'));        
         $ancienMdp = $this->request->getPost('txtAncienMdp');
         $nouveauMdp = $this->request->getPost('txtNouveauMdp');
         $mdpConfirm = $this->request->getPost('txtConfirmerMdp');

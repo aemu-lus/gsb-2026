@@ -8,41 +8,41 @@ $validation = session('validation');
 
     <div class="corpsForm">
         <p>
-            <?= form_label('Mot de passe actuel*', 'mdpNow') ?>
+            <?= form_label('Mot de passe actuel*', 'txtAncienMdp') ?>
             <?= form_password([
-                'name'      => 'mdpNow',
-                'id'        => 'mdpNow',
+                'name'      => 'txtAncienMdp',
+                'id'        => 'txtAncienMdp',
                 'maxlength' => 45,
                 'size'      => 15
             ]) ?>
-            <?php if (isset($validation) && $validation->hasError('mdpNow')): ?>
-                <span class="erreurSaisie"><?= esc($validation->getError('mdpNow')) ?></span>
+            <?php if (isset($validation) && $validation->hasError('txtAncienMdp')): ?>
+                <span class="erreurSaisie"><?= esc($validation->getError('txtAncienMdp')) ?></span>
             <?php endif; ?>
         </p>
 
         <p>
-            <?= form_label('Nouveau mot de passe*', 'mdpNew') ?>
+            <?= form_label('Nouveau mot de passe*', 'txtNouveauMdp') ?>
             <?= form_password([
-                'name'      => 'mdpNew',
-                'id'        => 'mdpNew',
+                'name'      => 'txtNouveauMdp',
+                'id'        => 'txtNouveauMdp   ',
                 'maxlength' => 45,
                 'size'      => 15
             ]) ?>
-            <?php if (isset($validation) && $validation->hasError('mdpNew')): ?>
-                <span class="erreurSaisie"><?= esc($validation->getError('mdpNew')) ?></span>
+            <?php if (isset($validation) && $validation->hasError('txtNouveauMdp')): ?>
+                <span class="erreurSaisie"><?= esc($validation->getError('txtNouveauMdp')) ?></span>
             <?php endif; ?>
         </p>
 
         <p>
-            <?= form_label('Confirmer le nouveau mot de passe*', 'mdpConfirm') ?>
+            <?= form_label('Confirmer le nouveau mot de passe*', 'txtConfirmerMdp') ?>
             <?= form_password([
-                'name'      => 'mdpConfirm',
-                'id'        => 'mdpConfirm',
+                'name'      => 'txtConfirmerMdp',
+                'id'        => 'txtConfirmerMdp',
                 'maxlength' => 45,
                 'size'      => 15
             ]) ?>
-            <?php if (isset($validation) && $validation->hasError('mdpConfirm')): ?>
-                <span class="erreurSaisie"><?= esc($validation->getError('mdpConfirm')) ?></span>
+            <?php if (isset($validation) && $validation->hasError('txtConfirmerMdp')): ?>
+                <span class="erreurSaisie"><?= esc($validation->getError('txtConfirmerMdp')) ?></span>
             <?php endif; ?>
         </p>
     </div>
