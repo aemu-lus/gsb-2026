@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controllers;
 
 use App\Models\GsbModel;
@@ -59,6 +60,15 @@ class Connexion extends BaseController
                 'role' => $utilisateur['libelle'],
                 'isLoggedIn' => true
             ]);
+            if ($utilisateur) {
+                $sixMonthsAgo = date('Y-m-d', strtotime('-6 months'));
+
+                if (empty($utilisateur['dateModifMdp']) || $utilisateur['dateModifMdp'] < $sixMonthsAgo) {
+                    return redirect()->to('/Changermdp');
+                }
+            } else {
+                return redirect()->to('/Accueil');
+            }
             return redirect()->to('/Accueil');
         }
 
@@ -73,5 +83,4 @@ class Connexion extends BaseController
         session()->remove(['idUtilisateur', 'nom', 'prenom', 'role', 'isLoggedIn']);
         return redirect()->to('/')->with('infos', 'Vous avez bien été déconnecté.');
     }
-
 }
