@@ -4,9 +4,7 @@ $validation = session('validation');
 ?>
 
 <div id="sousContenu">
-    <h2>Changement de mot de passe</h2>
-
-    <?= form_open(site_url('changermdp/valider')) ?>
+    <?= form_open(site_url('Changermdp/valider')) ?>
 
     <div class="corpsForm">
         <p>
