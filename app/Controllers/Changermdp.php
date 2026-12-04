@@ -56,11 +56,13 @@ class Changermdp extends BaseController
             return redirect()->back()->withInput()->with('validation', $this->validator);
         }
 
+        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idUtilisateur'));
+
+
         $ancienMdp = $this->request->getPost('txtAncienMdp');
         $nouveauMdp = $this->request->getPost('txtNouveauMdp');
-        $idUtilisateur = session()->get('idUtilisateur');
 
-        if ($this->gsb_model->maj_mot_de_passe_utilisateur($idUtilisateur,$ancienMdp, $nouveauMdp)) {
+        if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
             return redirect()->to('/')->with('success', 'Mot de passe changé avec succès.');
         } else {
             return redirect()->back()->withInput()->with('error', 'L\'ancien mot de passe est incorrect.');
