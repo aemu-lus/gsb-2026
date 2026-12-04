@@ -1,4 +1,4 @@
  
 <div>
-    <?php echo "en travaux" ?>
+    <?php echo img('/assets/images/trvx.gif', FALSE ,'width="300"'); ?>
 </div>

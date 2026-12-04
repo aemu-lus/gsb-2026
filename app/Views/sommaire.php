@@ -27,6 +27,9 @@
             <li>
                 <?= anchor('Etatfrais', 'Mes fiches de frais', ['title' => 'Consultation de mes fiches de frais']) ?>
             </li>
+            <li>
+                <?= anchor('ChangerMdp', 'Changer de mot de passe', ['title' => 'Changer de mot de passe']) ?> 
+            </li>
         <?php else: ?>
             <li>
                 <?= anchor('Accueil', 'Accueil', ['title' => 'Accueil']) ?>
@@ -35,7 +38,11 @@
                 <?= anchor('Validerfrais', 'Valider les fiches de frais', ['title' => 'Valider les fiches de frais']) ?>
             </li>
             <li>
-                <?= anchor('Rembourserfiches', 'Remboursements', ['title' => 'Gestion des remboursements']) ?> </li>
+                <?= anchor('Rembourserfiches', 'Remboursements', ['title' => 'Gestion des remboursements']) ?> 
+            </li>
+            <li>
+                <?= anchor('ChangerMdp', 'Changer de mot de passe', ['title' => 'Changer de mot de passe']) ?> 
+            </li>
         <?php endif; ?>
     </ul>
 </div>
