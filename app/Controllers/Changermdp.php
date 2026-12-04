@@ -64,11 +64,23 @@ class Changermdp extends BaseController
             return redirect()->back()->withInput()->with('validation', $this->validator);
         }
 
+        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idUtilisateur'));
+
         $ancienMdp = $this->request->getPost('txtAncienMdp');
         $nouveauMdp = $this->request->getPost('txtNouveauMdp');
-        $idUtilisateur = session()->get('idUtilisateur');
+        $mdpConfirm = $this->request->getPost('txtConfirmerMdp');
 
-        if ($this->gsb_model->maj_mot_de_passe_utilisateur($idUtilisateur, $ancienMdp, $nouveauMdp)) {
+        if ($ancienMdp === $nouveauMdp) {
+            return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe ne peut pas être le même que l\'ancien.');
+        }
+        if ($nouveauMdp !== $mdpConfirm) {
+            return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe et sa confirmation ne correspondent pas.');
+        }
+        if ($ancienMdp !== $utilisateur['mdp']) {
+            return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
+        }
+
+        if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
             return redirect()->to('/')->with('infos', 'Mot de passe changé avec succès.');
         } else {
             return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
