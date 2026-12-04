@@ -5,13 +5,13 @@ namespace App\Controllers;
 use App\Models\GsbModel;
 use App\Libraries\Gsb_lib;
 
-class ValiderFrais extends BaseController
+class Validerfrais extends BaseController
 {
     protected Gsb_lib $gsb_lib;
     protected GsbModel $gsb_model;
     function __construct()
     {
-        helper(['url', 'form']);
+        helper(['url', 'form', 'html']);
         $this->gsb_lib = new Gsb_lib();
         $this->gsb_model = new GsbModel();
     }
@@ -28,11 +28,11 @@ class ValiderFrais extends BaseController
         ];
 
     return view('structures/page_entete')
-        . view('sommaire')
-        . view('structures/contenu_entete', $data)
-        . view('structures/souscontenu_entete', $data)
-        . view('en_travaux');
-    //    . view('structures/page_pied');
+    //         . view('sommaire')
+    //         . view('structures/contenu_entete', $data)
+    //         . view('structures/souscontenu_entete', $data)
+            . view('en_travaux');
+    //         . view('structures/page_pied');
     }
 
     
