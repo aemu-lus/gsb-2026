@@ -40,13 +40,13 @@ class Changermdp extends BaseController
             'txtNouveauMdp' => [
                 'rules' => [
                     'required',
-                    'min_length[15]',
+                    'min_length[12]',
                     'regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]',
                     'differs[txtAncienMdp]' // Remplace votre vérification manuelle ===
                 ],
                 'label' => 'Nouveau mot de passe',
                 'errors' => [
-                    'min_length' => 'Le nouveau mot de passe doit contenir au moins 15 caractères.',
+                    'min_length' => 'Le nouveau mot de passe doit contenir au moins 12 caractères.',
                     'regex_match' => 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial ($, !, @, etc.).',
                     'differs' => 'Le nouveau mot de passe ne peut pas être identique à l\'ancien.'
                 ]
