@@ -5,7 +5,7 @@ namespace App\Controllers;
 use App\Models\GsbModel;
 use App\Libraries\Gsb_lib;
 
-class ValiderFrais extends BaseController
+class Validerfrais extends BaseController
 {
     protected Gsb_lib $gsb_lib;
     protected GsbModel $gsb_model;
