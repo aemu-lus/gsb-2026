@@ -64,8 +64,7 @@ class Changermdp extends BaseController
             return redirect()->back()->withInput()->with('validation', $this->validator);
         }
 
-        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idUtilisateur'));
-
+        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idUtilisateur'));        
         $ancienMdp = $this->request->getPost('txtAncienMdp');
         $nouveauMdp = $this->request->getPost('txtNouveauMdp');
         $mdpConfirm = $this->request->getPost('txtConfirmerMdp');
