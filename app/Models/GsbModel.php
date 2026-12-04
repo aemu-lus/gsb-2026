@@ -235,11 +235,20 @@ class GsbModel extends Model
     }
 
     /** Met à jour le mot de passe d'un utilisateur */
-    public function maj_mot_de_passe_utilisateur($idUtilisateur, $nouveauMdp)
+    public function maj_mot_de_passe_utilisateur($idUtilisateur, $ancienMdp, $nouveauMdp)
     {
-        return $this->db->table('utilisateur')->update(
-            ['mdp' => $nouveauMdp, 'dateModifMdp' => date('Y-m-d')],
-            ['idUtilisateur' => $idUtilisateur]
-        );
+        $utilisateur = $this->db->table('utilisateur')
+            ->select('mdp')
+            ->where('idUtilisateur', $idUtilisateur)
+            ->get()
+            ->getRowArray();
+
+        if ($utilisateur && $utilisateur['mdp'] === $ancienMdp) {
+            return $this->db->table('utilisateur')->update(
+                ['mdp' => $nouveauMdp, 'dateModifMdp' => date('Y-m-d')],
+                ['idUtilisateur' => $idUtilisateur]
+            );
+        }
+        return false;
     }
 }
