@@ -29,6 +29,7 @@ class Changermdp extends BaseController
         return view('structures/page_entete')
             . view('sommaire')
             . view('structures/contenu_entete', $data)
+            . view('structures/messages')
             . view('structures/souscontenu_entete', $data)
             . view('changermdp')
             . view('structures/page_pied');
@@ -58,12 +59,23 @@ class Changermdp extends BaseController
 
         $ancienMdp = $this->request->getPost('txtAncienMdp');
         $nouveauMdp = $this->request->getPost('txtNouveauMdp');
+        $mdpConfirm = $this->request->getPost('txtConfirmerMdp');
         $idUtilisateur = session()->get('idUtilisateur');
 
-        if ($this->gsb_model->maj_mot_de_passe_utilisateur($idUtilisateur,$ancienMdp, $nouveauMdp)) {
-            return redirect()->to('/')->with('success', 'Mot de passe changé avec succès.');
-        } else {
-            return redirect()->back()->withInput()->with('error', 'L\'ancien mot de passe est incorrect.');
+        if ($ancienMdp === $nouveauMdp) {
+            return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe ne peut pas être le même que l\'ancien.');
         }
+        if ($nouveauMdp !== $mdpConfirm) {
+            return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe et sa confirmation ne correspondent pas.');
+        }
+
+        if ($this->gsb_model->maj_mot_de_passe_utilisateur($idUtilisateur, $ancienMdp, $nouveauMdp)) {
+            return redirect()->to('/')->with('infos', 'Mot de passe changé avec succès.');
+        } else {
+            return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
+        }
+
+        
+
     }
 }
