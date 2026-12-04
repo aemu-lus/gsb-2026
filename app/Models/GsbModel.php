@@ -11,7 +11,7 @@ class GsbModel extends Model
     public function get_infos_utilisateur($login, $mdp)
     {
         return $this->db->table('utilisateur')
-            ->select('utilisateur.idUtilisateur, utilisateur.nom, utilisateur.prenom, utilisateur.login, role.idRole, role.libelle')
+            ->select('utilisateur.idUtilisateur, utilisateur.nom, utilisateur.prenom, utilisateur.login, utilisateur.dateModifMdp, role.idRole, role.libelle')
             ->join('role', 'utilisateur.idRole = role.idRole')
             ->where('login', $login)
             ->where('mdp', $mdp)
