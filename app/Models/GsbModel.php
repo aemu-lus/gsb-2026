@@ -233,4 +233,13 @@ class GsbModel extends Model
         ]);
         return $resultat;
     }
+
+    /** Met à jour le mot de passe d'un utilisateur */
+    public function maj_mot_de_passe_utilisateur($idUtilisateur, $nouveauMdp)
+    {
+        return $this->db->table('utilisateur')->update(
+            ['mdp' => $nouveauMdp, 'dateModifMdp' => date('Y-m-d')],
+            ['idUtilisateur' => $idUtilisateur]
+        );
+    }
 }
