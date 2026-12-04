@@ -28,10 +28,11 @@ class Validerfrais extends BaseController
         ];
 
     return view('structures/page_entete')
-            . view('sommaire')
-            . view('structures/contenu_entete', $data)
-            . view('en_travaux')
-            . view('structures/page_pied');
+    //         . view('sommaire')
+    //         . view('structures/contenu_entete', $data)
+    //         . view('structures/souscontenu_entete', $data)
+            . view('en_travaux');
+    //         . view('structures/page_pied');
     }
 
     
