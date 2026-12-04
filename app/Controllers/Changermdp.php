@@ -42,7 +42,7 @@ class Changermdp extends BaseController
                     'required',
                     'min_length[12]',
                     'regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]',
-                    'differs[txtAncienMdp]' // Remplace votre vérification manuelle ===
+                    'differs[txtAncienMdp]'
                 ],
                 'label' => 'Nouveau mot de passe',
                 'errors' => [
