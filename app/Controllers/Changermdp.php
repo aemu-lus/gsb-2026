@@ -82,7 +82,7 @@ class Changermdp extends BaseController
         if ($ancienMdp !== $utilisateur['mdp']) {
             return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
         }
-        if ($nouveauMdp < 12 || $nouveauMdp > 45) {
+        if (mb_strlen($nouveauMdp) < 12 || mb_strlen($nouveauMdp) > 45) {
             return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe doit contenir entre 12 et 45 caractères.');
         }
         if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/', $nouveauMdp)) {
