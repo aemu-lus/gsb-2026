@@ -21,13 +21,15 @@ class Changermdp extends BaseController
             'titre' => 'Changer de mot de passe',
             'sc_titre' => 'Changer de mot de passe',
         ];
-        return view('structures/page_entete')
-            . view('sommaire')
-            . view('structures/contenu_entete', $data)
-            . view('structures/messages')
-            . view('structures/souscontenu_entete', $data)
-            . view('changermdp')
-            . view('structures/page_pied');
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('sommaire');
+         } 
+         return view('structures/page_entete')
+        . view('structures/contenu_entete', $data)
+        . view('structures/messages')
+        . view('structures/souscontenu_entete', $data)
+        . view('changermdp')
+        . view('structures/page_pied');
     }
 
     public function valider()
