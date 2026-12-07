@@ -1,4 +1,6 @@
-<?php namespace App\Controllers;
+<?php
+
+namespace App\Controllers;
 
 use App\Models\GsbModel;
 
@@ -11,7 +13,6 @@ class Changermdp extends BaseController
         helper(['url', 'form']); // helpers URL et form
         $this->gsb_model = new GsbModel();
     }
-
     public function index()
     {
         if (!session()->get('isLoggedIn')) {
@@ -21,6 +22,7 @@ class Changermdp extends BaseController
             'titre' => 'Changer de mot de passe',
             'sc_titre' => 'Changer de mot de passe',
         ];
+
         return view('structures/page_entete')
             . view('sommaire')
             . view('structures/contenu_entete', $data)
@@ -64,7 +66,7 @@ class Changermdp extends BaseController
             return redirect()->back()->withInput()->with('validation', $this->validator);
         }
 
-        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idvisiteur'));        
+        $utilisateur = $this->gsb_model->get_detail_utilisateur(session()->get('idvisiteur'));
         $ancienMdp = $this->request->getPost('txtAncienMdp');
         $nouveauMdp = $this->request->getPost('txtNouveauMdp');
         $mdpConfirm = $this->request->getPost('txtConfirmerMdp');
@@ -80,6 +82,8 @@ class Changermdp extends BaseController
         }
 
         if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
+            $mdpPerime = false;
+            session()->set('mdpPerime', $mdpPerime);
             return redirect()->to('/')->with('infos', 'Mot de passe changé avec succès.');
         } else {
             return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
