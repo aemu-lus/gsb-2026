@@ -53,21 +53,20 @@ class Connexion extends BaseController
         $utilisateur = $this->gsb_model->get_infos_utilisateur($login, $mdp);
 
         if ($utilisateur) {
+            $sixMonthsAgo = date('Y-m-d', strtotime('-6 months'));
+            $mdpPerime = empty($utilisateur['dateModifMdp']) || $utilisateur['dateModifMdp'] < $sixMonthsAgo;
+
             session()->set([
                 'idvisiteur' => $utilisateur['idUtilisateur'],
                 'nom' => $utilisateur['nom'],
                 'prenom' => $utilisateur['prenom'],
                 'role' => $utilisateur['libelle'],
+                'mdpPerime' => $mdpPerime,
                 'isLoggedIn' => true
             ]);
-            if ($utilisateur) {
-                $sixMonthsAgo = date('Y-m-d', strtotime('-6 months'));
 
-                if (empty($utilisateur['dateModifMdp']) || $utilisateur['dateModifMdp'] < $sixMonthsAgo) {
-                    return redirect()->to('/Changermdp');
-                }
-            } else {
-                return redirect()->to('/Accueil');
+            if ($mdpPerime) {
+                return redirect()->to('/Changermdp');
             }
             return redirect()->to('/Accueil');
         }
@@ -80,7 +79,7 @@ class Connexion extends BaseController
      */
     public function deconnexion()
     {
-        session()->remove(['idUtilisateur', 'nom', 'prenom', 'role', 'isLoggedIn']);
+        session()->remove(['idUtilisateur', 'nom', 'prenom', 'role', 'isLoggedIn', 'mdpPerime']);
         return redirect()->to('/')->with('infos', 'Vous avez bien été déconnecté.');
     }
 }
