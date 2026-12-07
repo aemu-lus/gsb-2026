@@ -24,7 +24,7 @@ $validation = session('validation');
             <?= form_label('Nouveau mot de passe*', 'txtNouveauMdp') ?>
             <?= form_password([
                 'name'      => 'txtNouveauMdp',
-                'id'        => 'txtNouveauMdp   ',
+                'id'        => 'txtNouveauMdp',
                 'maxlength' => 45,
                 'size'      => 15
             ]) ?>
