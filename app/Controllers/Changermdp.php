@@ -89,8 +89,7 @@ class Changermdp extends BaseController
             return redirect()->back()->withInput()->with('erreurs', 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial ($, !, @, etc.).');
         }
         if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
-            $mdpPerime = false;
-            session()->set('mdpPerime', $mdpPerime);
+            session()->set('mdpPerime', false);
             return redirect()->to('/')->with('infos', 'Mot de passe changé avec succès.');
         } else {
             return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
