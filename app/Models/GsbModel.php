@@ -4,6 +4,7 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 use App\Libraries\Gsb_lib;
+use DateTime;
 
 class GsbModel extends Model
 {
@@ -14,7 +15,7 @@ class GsbModel extends Model
      * 
      * @return array|null Les informations de l'utilisateur ou null si non trouvé
     */
-    public function get_infos_utilisateur($login, $mdp)
+    public function get_infos_utilisateur(string $login, string $mdp)
     {
         return $this->db->table('utilisateur')
             ->select('utilisateur.idUtilisateur, utilisateur.nom, utilisateur.prenom, utilisateur.login, utilisateur.dateModifMdp, role.idRole, role.libelle')
@@ -27,11 +28,11 @@ class GsbModel extends Model
 
     /** Retourne les détails d'un utilisateur 
      * 
-     * @param int $id L'identifiant de l'utilisateur
+     * @param string $id L'identifiant de l'utilisateur
      * 
      * @return array|null Les détails de l'utilisateur ou null si non trouvé
     */
-    public function get_detail_utilisateur($id)
+    public function get_detail_utilisateur(string $id)
     {
         return $this->db->table('utilisateur')
             ->select('idUtilisateur, nom, prenom, login, mdp')
@@ -42,11 +43,11 @@ class GsbModel extends Model
 
     /** Mois disponibles pour un visiteur 
      * 
-     * @param int $idVisiteur L'identifiant du visiteur
+     * @param string $idVisiteur L'identifiant du visiteur
      * 
      * @return array Les mois disponibles
     */
-    public function get_les_mois_disponibles($idVisiteur)
+    public function get_les_mois_disponibles(string $idVisiteur)
     {
         return $this->db->table('fichefrais')
             ->select('CONCAT(annee,mois) AS "anneemois", annee, mois')
@@ -59,13 +60,13 @@ class GsbModel extends Model
 
     /** Id fiche de frais pour une année et un mois 
      * 
-     * @param int $idVisiteur L'identifiant du visiteur
-     * @param int $annee L'année
-     * @param int $mois Le mois
+     * @param string $idVisiteur L'identifiant du visiteur
+     * @param float $annee L'année
+     * @param float $mois Le mois
      * 
      * @return array|null Les informations de la fiche de frais ou null si non trouvé
     */
-    public function get_id_ficheFrais($idVisiteur, $annee, $mois)
+    public function get_id_ficheFrais(string $idVisiteur, float $annee, float $mois)
     {
         return $this->db->table('fichefrais')
             ->select('fichefrais.idFiche, fichefrais.idEtat')
@@ -81,7 +82,7 @@ class GsbModel extends Model
      * 
      * @return array|null Les informations de la fiche de frais ou null si non trouvé
     */
-    public function get_les_infos_ficheFrais($idFiche)
+    public function get_les_infos_ficheFrais(int $idFiche)
     {
         return $this->db->table('fichefrais')
             ->select('fichefrais.idFiche, fichefrais.idVisiteur, fichefrais.idEtat, fichefrais.dateModif, fichefrais.nbJustificatifs, fichefrais.montantValide, etatfrais.libelle')
@@ -127,7 +128,7 @@ class GsbModel extends Model
      * 
      * @return array Les informations des frais forfait pour le mois donné
      */
-    public function get_les_frais_forfait($idFiche)
+    public function get_les_frais_forfait(int $idFiche)
     {
         return $this->db->table('lignefraisforfait')
             ->select('fraisforfait.idfraisforfait, fraisforfait.libelle, lignefraisforfait.quantite')
@@ -144,7 +145,7 @@ class GsbModel extends Model
      * 
      * @return array Les informations des frais hors forfait pour le mois donné
     */
-    public function get_les_frais_hors_forfait($idFiche)
+    public function get_les_frais_hors_forfait(int $idFiche)
     {
         return $this->db->table('lignefraishorsforfait')
             ->where('idFiche', $idFiche)
@@ -154,13 +155,13 @@ class GsbModel extends Model
 
     /** Vérifie si premier frais du mois 
      * 
-     * @param int $idVisiteur L'identifiant du visiteur
-     * @param int $annee L'année
-     * @param int $mois Le mois
+     * @param string $idVisiteur L'identifiant du visiteur
+     * @param float $annee L'année
+     * @param float $mois Le mois
      * 
      * @return bool True si c'est le premier frais du mois, false sinon
     */
-    public function est_premier_frais_mois($idVisiteur, $annee, $mois)
+    public function est_premier_frais_mois(string $idVisiteur, float $annee, float $mois)
     {
         $row = $this->db->table('fichefrais')
             ->select('count(*) AS nblignesfrais')
@@ -174,11 +175,11 @@ class GsbModel extends Model
 
     /** Dernier mois saisi 
      * 
-     * @param int $idVisiteur L'identifiant du visiteur
+     * @param string $idVisiteur L'identifiant du visiteur
      * 
      * @return string Le dernier mois saisi au format "YYYYMM"
     */
-    public function dernier_mois_saisi($idVisiteur)
+    public function dernier_mois_saisi(string $idVisiteur)
     {
         $row = $this->db->table('fichefrais')
             ->select('max(CONCAT(annee,mois)) AS dernierAnneeMois')
@@ -203,13 +204,13 @@ class GsbModel extends Model
 
     /** Crée nouvelles lignes de frais
      * 
-     * @param int $idVisiteur L'identifiant du visiteur
-     * @param int $annee L'année
-     * @param int $mois Le mois
+     * @param string $idVisiteur L'identifiant du visiteur
+     * @param float $annee L'année
+     * @param float $mois Le mois
      * 
      * @return bool True si les lignes ont été créées avec succès, false sinon
      */
-    public function cree_nouvelles_lignes_frais($idVisiteur, $annee, $mois)
+    public function cree_nouvelles_lignes_frais(string $idVisiteur, float $annee, float $mois)
     {
         $dernierMois = $this->dernier_mois_saisi($idVisiteur);
         $gsb_lib = new Gsb_lib();
@@ -295,11 +296,11 @@ class GsbModel extends Model
 
     /** Supprime un frais hors forfait 
      * 
-     * @param int $idFrais L'identifiant du frais hors forfait à supprimer
+     * @param string $idFrais L'identifiant du frais hors forfait à supprimer
      * 
      * @return bool True si la suppression a réussi, false sinon
     */
-    public function supprimer_frais_hors_forfait($idFrais)
+    public function supprimer_frais_hors_forfait(string $idFrais)
     {
         return $this->db->table('lignefraishorsforfait')->delete(['idLigneFHF' => $idFrais]);
     }
@@ -308,12 +309,12 @@ class GsbModel extends Model
      * 
      * @param int $idFiche L'identifiant de la fiche de frais
      * @param string $libelle Le libellé du frais hors forfait
-     * @param string $date La date du frais hors forfait
+     * @param DateTime $date La date du frais hors forfait
      * @param float $montant Le montant du frais hors forfait
      * 
      * @return bool True si la création a réussi, false sinon
     */
-    public function creer_nouveau_frais_hors_forfait($idFiche, $libelle, $date, $montant)
+    public function creer_nouveau_frais_hors_forfait(int $idFiche, string $libelle, DateTime $date, float $montant)
     {
         $resultat = $this->db->table('lignefraishorsforfait')->insert([
             'idFiche' => $idFiche,
