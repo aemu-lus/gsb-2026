@@ -85,7 +85,7 @@ class Changermdp extends BaseController
         if (mb_strlen($nouveauMdp) < 12 || mb_strlen($nouveauMdp) > 45) {
             return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe doit contenir entre 12 et 45 caractères.');
         }
-        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_])[a-zA-Z\d\W_]+$/', $nouveauMdp)) {
+        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d])[\x21-\x7E]+$/', $nouveauMdp)) {
             return redirect()->back()->withInput()->with('erreurs', 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial ($, !, @, etc.).');
         }
         if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
