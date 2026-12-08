@@ -1268,12 +1268,12 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Controllers\\Changermdp\u003A\u003Aindex\u0028\u0029",
             "name": "index",
-            "summary": "",
+            "summary": "Affiche\u0020la\u0020page\u0020de\u0020changement\u0020de\u0020mot\u0020de\u0020passe.",
             "url": "classes/App-Controllers-Changermdp.html#method_index"
         },                {
             "fqsen": "\\App\\Controllers\\Changermdp\u003A\u003Avalider\u0028\u0029",
             "name": "valider",
-            "summary": "",
+            "summary": "Valide\u0020la\u0020saisie\u0020du\u0020formulaire\u0020de\u0020changement\u0020de\u0020mot\u0020de\u0020passe.",
             "url": "classes/App-Controllers-Changermdp.html#method_valider"
         },                {
             "fqsen": "\\App\\Controllers\\Changermdp\u003A\u003A\u0024gsb_model",
@@ -1393,7 +1393,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Controllers\\Gererfrais\u003A\u003Acommun\u0028\u0029",
             "name": "commun",
-            "summary": "",
+            "summary": "Cl\u00F4ture\u0020d\u0027une\u0020fiche\u0020de\u0020frais",
             "url": "classes/App-Controllers-Gererfrais.html#method_commun"
         },                {
             "fqsen": "\\App\\Controllers\\Gererfrais\u003A\u003A\u0024id_annee",
@@ -1438,7 +1438,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Controllers\\Rembourserfiches\u003A\u003Aindex\u0028\u0029",
             "name": "index",
-            "summary": "",
+            "summary": "Affiche\u0020la\u0020liste\u0020des\u0020fiches\u0020de\u0020frais\u0020valid\u00E9es\u0020pour\u0020le\u0020remboursement.",
             "url": "classes/App-Controllers-Rembourserfiches.html#method_index"
         },                {
             "fqsen": "\\App\\Controllers\\Rembourserfiches\u003A\u003A\u0024gsb_lib",
@@ -1463,12 +1463,12 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Controllers\\Rembourserfrais\u003A\u003Aindex\u0028\u0029",
             "name": "index",
-            "summary": "",
+            "summary": "Affiche\u0020le\u0020d\u00E9tail\u0020d\u0027une\u0020fiche\u0020de\u0020frais\u0020et\u0020ses\u0020\u00E9l\u00E9ments\u0020associ\u00E9s.",
             "url": "classes/App-Controllers-Rembourserfrais.html#method_index"
         },                {
             "fqsen": "\\App\\Controllers\\Rembourserfrais\u003A\u003Arembourser\u0028\u0029",
             "name": "rembourser",
-            "summary": "",
+            "summary": "Rembourse\u0020une\u0020fiche\u0020de\u0020frais\u0020si\u0020elle\u0020est\u0020valid\u00E9e\u0020\u0028VA\u0029.",
             "url": "classes/App-Controllers-Rembourserfrais.html#method_rembourser"
         },                {
             "fqsen": "\\App\\Controllers\\Rembourserfrais\u003A\u003A\u0024gsb_lib",
@@ -1493,7 +1493,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Controllers\\Validerfrais\u003A\u003Aindex\u0028\u0029",
             "name": "index",
-            "summary": "",
+            "summary": "Affiche\u0020la\u0020page\u0020de\u0020validation\u0020des\u0020fiches\u0020de\u0020frais.",
             "url": "classes/App-Controllers-Validerfrais.html#method_index"
         },                {
             "fqsen": "\\App\\Controllers\\Validerfrais\u003A\u003A\u0024gsb_lib",

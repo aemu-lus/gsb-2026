@@ -213,7 +213,7 @@ to all other controllers that extend BaseController.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Connexion.html#method_deconnexion">deconnexion()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\RedirectResponse">RedirectResponse</abbr>    </span>
 </dt>
 <dd>Déconnecte l’utilisateur</dd>
 
@@ -226,14 +226,14 @@ to all other controllers that extend BaseController.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Connexion.html#method_login">login()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Affiche l’écran de connexion</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Connexion.html#method_valider">valider()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\RedirectResponse">RedirectResponse</abbr>    </span>
 </dt>
 <dd>Valide la saisie du formulaire de connexion</dd>
 
@@ -421,7 +421,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Connexion.php"><a href="files/app-controllers-connexion.html"><abbr title="app/Controllers/Connexion.php">Connexion.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">80</span>
+    <span class="phpdocumentor-element-found-in__line">88</span>
 
     </aside>
 
@@ -429,7 +429,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">deconnexion</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">deconnexion</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\RedirectResponse">RedirectResponse</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -440,7 +440,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\RedirectResponse">RedirectResponse</abbr></span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Redirige vers la page de connexion avec un message d'information.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -514,7 +522,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Connexion.php"><a href="files/app-controllers-connexion.html"><abbr title="app/Controllers/Connexion.php">Connexion.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">21</span>
+    <span class="phpdocumentor-element-found-in__line">24</span>
 
     </aside>
 
@@ -522,7 +530,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">login</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">login</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -533,7 +541,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant le formulaire de connexion.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -549,7 +565,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Connexion.php"><a href="files/app-controllers-connexion.html"><abbr title="app/Controllers/Connexion.php">Connexion.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">38</span>
 
     </aside>
 
@@ -557,7 +573,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">valider</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">valider</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\RedirectResponse">RedirectResponse</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -568,7 +584,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\RedirectResponse">RedirectResponse</abbr></span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Redirige vers la page d'accueil si la connexion est réussie, sinon redirige vers la page de connexion avec un message d'erreur.</p>
+</section>
+
+            </section>
+
 </article>
             </section>
 

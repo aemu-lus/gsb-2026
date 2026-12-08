@@ -243,7 +243,7 @@ to all other controllers that extend BaseController.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Gererfrais.html#method_index">index()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Méthode par défaut</dd>
 
@@ -256,29 +256,30 @@ to all other controllers that extend BaseController.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Gererfrais.html#method_supprimer_fraishorsforfait">supprimer_fraishorsforfait()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Suppression d&#039;un frais hors forfait</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Gererfrais.html#method_valider_creation_fraishorsforfait">valider_creation_fraishorsforfait()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Création d&#039;un nouveau frais hors forfait</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Gererfrais.html#method_valider_maj_fraisforfait">valider_maj_fraisforfait()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Validation des frais forfaitaires</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/App-Controllers-Gererfrais.html#method_commun">commun()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
+<dd>Clôture d&#039;une fiche de frais</dd>
 
     </dl>
 
@@ -649,7 +650,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Gererfrais.php"><a href="files/app-controllers-gererfrais.html"><abbr title="app/Controllers/Gererfrais.php">Gererfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">36</span>
+    <span class="phpdocumentor-element-found-in__line">40</span>
 
     </aside>
 
@@ -657,7 +658,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">index</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">index</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -668,7 +669,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -742,7 +751,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Gererfrais.php"><a href="files/app-controllers-gererfrais.html"><abbr title="app/Controllers/Gererfrais.php">Gererfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">110</span>
+    <span class="phpdocumentor-element-found-in__line">126</span>
 
     </aside>
 
@@ -750,7 +759,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">supprimer_fraishorsforfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$id_fraishorsforfait</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">supprimer_fraishorsforfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$id_fraishorsforfait</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -771,7 +780,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -787,7 +804,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Gererfrais.php"><a href="files/app-controllers-gererfrais.html"><abbr title="app/Controllers/Gererfrais.php">Gererfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">73</span>
+    <span class="phpdocumentor-element-found-in__line">85</span>
 
     </aside>
 
@@ -795,7 +812,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">valider_creation_fraishorsforfait</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">valider_creation_fraishorsforfait</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -806,7 +823,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -822,7 +847,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Gererfrais.php"><a href="files/app-controllers-gererfrais.html"><abbr title="app/Controllers/Gererfrais.php">Gererfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">60</span>
+    <span class="phpdocumentor-element-found-in__line">68</span>
 
     </aside>
 
@@ -830,7 +855,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">valider_maj_fraisforfait</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">valider_maj_fraisforfait</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -841,7 +866,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -857,14 +890,15 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Gererfrais.php"><a href="files/app-controllers-gererfrais.html"><abbr title="app/Controllers/Gererfrais.php">Gererfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">121</span>
+    <span class="phpdocumentor-element-found-in__line">142</span>
 
     </aside>
 
-    
+        <p class="phpdocumentor-summary">Clôture d&#039;une fiche de frais</p>
+
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">commun</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">commun</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -885,7 +919,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté.</p>
+</section>
+
+            </section>
+
 </article>
             </section>
 
