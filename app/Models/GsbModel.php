@@ -7,7 +7,13 @@ use App\Libraries\Gsb_lib;
 
 class GsbModel extends Model
 {
-    /** Retourne les informations d'un utilisateur */
+    /** Retourne les informations d'un utilisateur 
+     * 
+     * @param string $login Le login de l'utilisateur
+     * @param string $mdp Le mot de passe de l'utilisateur
+     * 
+     * @return array|null Les informations de l'utilisateur ou null si non trouvé
+    */
     public function get_infos_utilisateur($login, $mdp)
     {
         return $this->db->table('utilisateur')
@@ -19,7 +25,12 @@ class GsbModel extends Model
             ->getRowArray();
     }
 
-    /** Retourne les détails d'un utilisateur */
+    /** Retourne les détails d'un utilisateur 
+     * 
+     * @param int $id L'identifiant de l'utilisateur
+     * 
+     * @return array|null Les détails de l'utilisateur ou null si non trouvé
+    */
     public function get_detail_utilisateur($id)
     {
         return $this->db->table('utilisateur')
@@ -29,7 +40,12 @@ class GsbModel extends Model
             ->getRowArray();
     }
 
-    /** Mois disponibles pour un visiteur */
+    /** Mois disponibles pour un visiteur 
+     * 
+     * @param int $idVisiteur L'identifiant du visiteur
+     * 
+     * @return array Les mois disponibles
+    */
     public function get_les_mois_disponibles($idVisiteur)
     {
         return $this->db->table('fichefrais')
@@ -41,7 +57,14 @@ class GsbModel extends Model
             ->getResultArray();
     }
 
-    /** Id fiche de frais pour une année et un mois */
+    /** Id fiche de frais pour une année et un mois 
+     * 
+     * @param int $idVisiteur L'identifiant du visiteur
+     * @param int $annee L'année
+     * @param int $mois Le mois
+     * 
+     * @return array|null Les informations de la fiche de frais ou null si non trouvé
+    */
     public function get_id_ficheFrais($idVisiteur, $annee, $mois)
     {
         return $this->db->table('fichefrais')
@@ -52,7 +75,12 @@ class GsbModel extends Model
             ->get()
             ->getRowArray();
     }
-    /** Infos fiche de frais pour un mois */
+    /** Infos fiche de frais pour un mois 
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * 
+     * @return array|null Les informations de la fiche de frais ou null si non trouvé
+    */
     public function get_les_infos_ficheFrais($idFiche)
     {
         return $this->db->table('fichefrais')
@@ -63,7 +91,12 @@ class GsbModel extends Model
             ->getRowArray();
     }
     
-    /** Retourne les informations des fiches de frais selon leur état */
+    /** Retourne les informations des fiches de frais selon leur état 
+     * 
+     * @param string $idEtat L'identifiant de l'état des fiches de frais
+     * 
+     * @return array Les informations des fiches de frais correspondant à l'état donné
+    */
     public function get_les_infos_by_etat(string $idEtat): array
     {
         return $this->db->table('fichefrais')
@@ -88,7 +121,12 @@ class GsbModel extends Model
             ->getResultArray();
     }
 
-    /** Frais forfait pour un mois */
+    /** Frais forfait pour un mois
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * 
+     * @return array Les informations des frais forfait pour le mois donné
+     */
     public function get_les_frais_forfait($idFiche)
     {
         return $this->db->table('lignefraisforfait')
@@ -100,7 +138,12 @@ class GsbModel extends Model
             ->getResultArray();
     }
 
-    /** Frais hors forfait pour un mois */
+    /** Frais hors forfait pour un mois 
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * 
+     * @return array Les informations des frais hors forfait pour le mois donné
+    */
     public function get_les_frais_hors_forfait($idFiche)
     {
         return $this->db->table('lignefraishorsforfait')
@@ -109,7 +152,14 @@ class GsbModel extends Model
             ->getResultArray();
     }
 
-    /** Vérifie si premier frais du mois */
+    /** Vérifie si premier frais du mois 
+     * 
+     * @param int $idVisiteur L'identifiant du visiteur
+     * @param int $annee L'année
+     * @param int $mois Le mois
+     * 
+     * @return bool True si c'est le premier frais du mois, false sinon
+    */
     public function est_premier_frais_mois($idVisiteur, $annee, $mois)
     {
         $row = $this->db->table('fichefrais')
@@ -122,7 +172,12 @@ class GsbModel extends Model
         return (int) $row['nblignesfrais'] === 0;
     }
 
-    /** Dernier mois saisi */
+    /** Dernier mois saisi 
+     * 
+     * @param int $idVisiteur L'identifiant du visiteur
+     * 
+     * @return string Le dernier mois saisi au format "YYYYMM"
+    */
     public function dernier_mois_saisi($idVisiteur)
     {
         $row = $this->db->table('fichefrais')
@@ -133,7 +188,10 @@ class GsbModel extends Model
         return $row['dernierAnneeMois'];
     }
 
-    /** Tous les id de frais forfait */
+    /** Tous les id de frais forfait 
+     * 
+     * @return array Les identifiants des frais forfait
+    */
     public function get_les_id_frais_forfait()
     {
         return $this->db->table('fraisforfait')
@@ -143,7 +201,14 @@ class GsbModel extends Model
             ->getResultArray();
     }
 
-    /** Crée nouvelles lignes de frais */
+    /** Crée nouvelles lignes de frais
+     * 
+     * @param int $idVisiteur L'identifiant du visiteur
+     * @param int $annee L'année
+     * @param int $mois Le mois
+     * 
+     * @return bool True si les lignes ont été créées avec succès, false sinon
+     */
     public function cree_nouvelles_lignes_frais($idVisiteur, $annee, $mois)
     {
         $dernierMois = $this->dernier_mois_saisi($idVisiteur);
@@ -190,7 +255,13 @@ class GsbModel extends Model
         return $insertionsOK;
     }
 
-    /** Met à jour l'état d'une fiche */
+    /** Met à jour l'état d'une fiche
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * @param string $etat Le nouvel état de la fiche de frais
+     * 
+     * @return void
+     */
     public function maj_etat_fiche_frais($idFiche, $etat)
     {
         $this->db->table('fichefrais')->update(
@@ -199,7 +270,13 @@ class GsbModel extends Model
         );
     }
 
-    /** Met à jour les frais forfait */
+    /** Met à jour les frais forfait
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * @param array $lesFrais Un tableau associatif contenant les identifiants des frais forfait et leurs quantités
+     * 
+     * @return bool True si la mise à jour a réussi, false sinon
+     */
     public function maj_frais_forfait($idFiche, array $lesFrais)
     {
         $majOK = true;
@@ -216,13 +293,26 @@ class GsbModel extends Model
         return $majOK;
     }
 
-    /** Supprime un frais hors forfait */
+    /** Supprime un frais hors forfait 
+     * 
+     * @param int $idFrais L'identifiant du frais hors forfait à supprimer
+     * 
+     * @return bool True si la suppression a réussi, false sinon
+    */
     public function supprimer_frais_hors_forfait($idFrais)
     {
         return $this->db->table('lignefraishorsforfait')->delete(['idLigneFHF' => $idFrais]);
     }
 
-    /** Crée un nouveau frais hors forfait */
+    /** Crée un nouveau frais hors forfait 
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * @param string $libelle Le libellé du frais hors forfait
+     * @param string $date La date du frais hors forfait
+     * @param float $montant Le montant du frais hors forfait
+     * 
+     * @return bool True si la création a réussi, false sinon
+    */
     public function creer_nouveau_frais_hors_forfait($idFiche, $libelle, $date, $montant)
     {
         $resultat = $this->db->table('lignefraishorsforfait')->insert([
@@ -234,7 +324,13 @@ class GsbModel extends Model
         return $resultat;
     }
 
-    /** Met à jour le mot de passe d'un utilisateur */
+    /** Met à jour le mot de passe d'un utilisateur
+     * 
+     * @param int $idUtilisateur L'identifiant de l'utilisateur
+     * @param string $nouveauMdp Le nouveau mot de passe
+     * 
+     * @return bool True si la mise à jour a réussi, false sinon
+     */
     public function maj_mot_de_passe_utilisateur($idUtilisateur, $nouveauMdp)
     {
         return $this->db->table('utilisateur')
