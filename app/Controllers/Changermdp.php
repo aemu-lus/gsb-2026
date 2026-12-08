@@ -43,12 +43,14 @@ class Changermdp extends BaseController
                 'rules' => [
                     'required',
                     'min_length[12]',
+                    'max_length[46]',
                     'regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/]',
                     'differs[txtAncienMdp]'
                 ],
                 'label' => 'Nouveau mot de passe',
                 'errors' => [
                     'min_length' => 'Le nouveau mot de passe doit contenir au moins 12 caractères.',
+                    'max_length' => 'Le nouveau mot de passe ne peut pas dépasser 45 caractères.',
                     'regex_match' => 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial ($, !, @, etc.).',
                     'differs' => 'Le nouveau mot de passe ne peut pas être identique à l\'ancien.'
                 ]
@@ -80,7 +82,12 @@ class Changermdp extends BaseController
         if ($ancienMdp !== $utilisateur['mdp']) {
             return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
         }
-
+        if (mb_strlen($nouveauMdp) < 12 || mb_strlen($nouveauMdp) > 45) {
+            return redirect()->back()->withInput()->with('erreurs', 'Le nouveau mot de passe doit contenir entre 12 et 45 caractères.');
+        }
+        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_])[a-zA-Z\d\W_]+$/', $nouveauMdp)) {
+            return redirect()->back()->withInput()->with('erreurs', 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial ($, !, @, etc.).');
+        }
         if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
             session()->set('mdpPerime', false);
             return redirect()->to('/')->with('infos', 'Mot de passe changé avec succès.');
