@@ -16,6 +16,11 @@ class Validerfrais extends BaseController
         $this->gsb_model = new GsbModel();
     }
 
+    /**
+     * Affiche la page de validation des fiches de frais.
+     *
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant la page de validation des fiches de frais.
+     */
     function index()
     {
         if (!session()->get('isLoggedIn')) {
