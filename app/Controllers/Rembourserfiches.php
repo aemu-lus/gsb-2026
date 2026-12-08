@@ -17,6 +17,11 @@ class Rembourserfiches extends BaseController
         $this->gsb_model = new GsbModel();
     }
 
+    /**
+     * Affiche la liste des fiches de frais validées pour le remboursement.
+     *
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant la liste des fiches de frais validées.
+     */
     public function index()
     {
         if (!session()->get('isLoggedIn')) {

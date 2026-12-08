@@ -23,7 +23,12 @@ class Etatfrais extends BaseController
         $this->id_visiteur = session()->get('idvisiteur');
     }
 
-    /** Méthode par défaut */
+    /** Méthode par défaut 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
+     * 
+     * 
+    */
     public function index()
     {
         // Vérifie si l’utilisateur est connecté
@@ -36,14 +41,22 @@ class Etatfrais extends BaseController
         return $this->commun();
     }
 
-    /** Sélection d’un mois depuis la liste déroulante */
+    /** Sélection d’un mois depuis la liste déroulante
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le mois sélectionné.
+     * 
+    */
     public function selectionner_mois()
     {
         $this->annee_mois = $this->request->getPost('lstMois');
         return $this->commun();
     }
 
-    /** Traitement commun pour affichage de la page */
+    /** Traitement commun pour affichage de la page 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté et le mois sélectionné.
+     *
+    */
     private function commun()
     {
         echo view('structures/page_entete');

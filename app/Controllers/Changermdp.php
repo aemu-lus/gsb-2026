@@ -13,6 +13,11 @@ class Changermdp extends BaseController
         helper(['url', 'form']); // helpers URL et form
         $this->gsb_model = new GsbModel();
     }
+    /**
+     * Affiche la page de changement de mot de passe.
+     *
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant le formulaire de changement de mot de passe.
+     */
     public function index()
     {
         if (!session()->get('isLoggedIn')) {
@@ -32,6 +37,11 @@ class Changermdp extends BaseController
             . view('structures/page_pied');
     }
 
+    /**
+     * Valide la saisie du formulaire de changement de mot de passe.
+     *
+     * @return \CodeIgniter\HTTP\RedirectResponse Redirige vers la page d'accueil si le changement est réussi, sinon redirige vers la page de changement de mot de passe avec un message d'erreur.
+     */
     public function valider()
     {
         $reglesSaisie = [

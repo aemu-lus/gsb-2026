@@ -17,6 +17,9 @@ class Connexion extends BaseController
 
     /**
      * Affiche l’écran de connexion
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant le formulaire de connexion.
+     * 
      */
     public function login()
     {
@@ -28,6 +31,9 @@ class Connexion extends BaseController
 
     /**
      * Valide la saisie du formulaire de connexion
+     * 
+     * 
+     * @return \CodeIgniter\HTTP\RedirectResponse Redirige vers la page d'accueil si la connexion est réussie, sinon redirige vers la page de connexion avec un message d'erreur.
      */
     public function valider()
     {
@@ -76,6 +82,8 @@ class Connexion extends BaseController
 
     /**
      * Déconnecte l’utilisateur
+     * 
+     * @return \CodeIgniter\HTTP\RedirectResponse Redirige vers la page de connexion avec un message d'information.
      */
     public function deconnexion()
     {

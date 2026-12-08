@@ -17,6 +17,12 @@ class Rembourserfrais extends BaseController
         $this->gsb_model = new GsbModel();
     }
 
+    /**
+     * Affiche le détail d'une fiche de frais et ses éléments associés.
+     *
+     * @param string|null $idFiche L'identifiant de la fiche de frais à afficher.
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant les détails de la fiche ou une redirection en cas d'erreur.
+     */
     public function index(?string $idFiche = null)
     {
         if (!session()->get('isLoggedIn')) {
@@ -65,6 +71,12 @@ class Rembourserfrais extends BaseController
         echo view('structures/page_pied');
     }
 
+    /**
+     * Rembourse une fiche de frais si elle est validée (VA).
+     *
+     * @param string $idFiche L'identifiant de la fiche de frais à rembourser.
+     * @return \CodeIgniter\HTTP\RedirectResponse Redirige vers la liste des fiches avec un message d'information ou d'erreur.
+     */
     public function rembourser(string $idFiche)
     {
         if (!session()->get('isLoggedIn')) {

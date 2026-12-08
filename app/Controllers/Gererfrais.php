@@ -32,7 +32,11 @@ class Gererfrais extends BaseController
         }
     }
 
-    /** Méthode par défaut */
+    /** Méthode par défaut 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
+     * 
+    */
     public function index()
     {
         // Vérifie si l’utilisateur est connecté
@@ -56,7 +60,11 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Validation des frais forfaitaires */
+    /** Validation des frais forfaitaires 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
+     *
+    */
     public function valider_maj_fraisforfait()
     {
         $lesFrais = $this->request->getPost('lesFrais');
@@ -69,7 +77,11 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Création d'un nouveau frais hors forfait */
+    /** Création d'un nouveau frais hors forfait 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
+     * 
+    */
     public function valider_creation_fraishorsforfait()
     {
         $reglesSaisie = [
@@ -106,7 +118,11 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Suppression d'un frais hors forfait */
+    /** Suppression d'un frais hors forfait 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
+     *
+    */
     public function supprimer_fraishorsforfait($id_fraishorsforfait)
     {
         $suppOk = $this->gsb_model->supprimer_frais_hors_forfait($id_fraishorsforfait);
@@ -118,6 +134,11 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
+    /** Clôture d'une fiche de frais 
+     * 
+     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
+     *
+    */
     private function commun($data)
     {
         echo view('structures/page_entete');
