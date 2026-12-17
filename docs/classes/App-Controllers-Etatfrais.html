@@ -237,7 +237,7 @@ to all other controllers that extend BaseController.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Etatfrais.html#method_index">index()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Méthode par défaut</dd>
 
@@ -250,14 +250,14 @@ to all other controllers that extend BaseController.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Controllers-Etatfrais.html#method_selectionner_mois">selectionner_mois()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Sélection d’un mois depuis la liste déroulante</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/App-Controllers-Etatfrais.html#method_commun">commun()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: <abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string    </span>
 </dt>
 <dd>Traitement commun pour affichage de la page</dd>
 
@@ -593,7 +593,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Etatfrais.php"><a href="files/app-controllers-etatfrais.html"><abbr title="app/Controllers/Etatfrais.php">Etatfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">27</span>
+    <span class="phpdocumentor-element-found-in__line">32</span>
 
     </aside>
 
@@ -601,7 +601,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">index</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">index</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -612,7 +612,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -686,7 +694,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Etatfrais.php"><a href="files/app-controllers-etatfrais.html"><abbr title="app/Controllers/Etatfrais.php">Etatfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">40</span>
+    <span class="phpdocumentor-element-found-in__line">49</span>
 
     </aside>
 
@@ -694,7 +702,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">selectionner_mois</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">selectionner_mois</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -705,7 +713,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le mois sélectionné.</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -721,7 +737,7 @@ to all other controllers that extend BaseController.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="app/Controllers/Etatfrais.php"><a href="files/app-controllers-etatfrais.html"><abbr title="app/Controllers/Etatfrais.php">Etatfrais.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">47</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
     </aside>
 
@@ -729,7 +745,7 @@ to all other controllers that extend BaseController.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">commun</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">commun</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -740,7 +756,15 @@ to all other controllers that extend BaseController.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\CodeIgniter\HTTP\Response">Response</abbr>|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>La vue contenant l'état des frais pour le visiteur connecté et le mois sélectionné.</p>
+</section>
+
+            </section>
+
 </article>
             </section>
 

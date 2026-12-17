@@ -49,6 +49,14 @@ class Gsb_lib
         return $num_mois;
     }
 
+    /** Retourne le couple annee/mois aaaamm du mois suivant (décembre 2026 -> 202701) */
+    public function get_anneemois_suivant(int $annee, int $mois): string
+    {
+        $date = new DateTime(sprintf('%04d-%02d-01', $annee, $mois));
+        $date->modify('+1 month');
+        return $date->format('Ym');
+    }
+
     /** Nom complet du mois en français */
     public function get_nom_mois(int $unNoMois, string $locale = 'fr_FR'): string
     {
