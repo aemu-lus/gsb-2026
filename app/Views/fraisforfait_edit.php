@@ -1,7 +1,7 @@
 <?php helper('form');
 ?>
 
-<?= form_open('gererfrais/maj_fraisforfait') ?>
+<?= form_open($actionForfait ?? 'gererfrais/maj_fraisforfait') ?>
 
 <div class="corpsForm">
     <?php foreach ($fraisforfait as $unff): ?>
@@ -24,7 +24,7 @@
 
 <div class="piedForm">
     <p>
-        <?= form_submit('btnValider', 'Valider', ['class' => 'bouton']) ?>
+        <?= form_submit('btnValider', $libelleBoutonForfait ?? 'Valider', ['class' => 'bouton']) ?>
         <?= form_reset('btnEffacer', 'Effacer', ['class' => 'bouton']) ?>
     </p>
 </div>

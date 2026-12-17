@@ -8,6 +8,12 @@ use DateTime;
 
 class GsbModel extends Model
 {
+    /** Préfixe ajouté au libellé d'un frais hors forfait refusé par le comptable */
+    public const PREFIXE_REFUS = 'REFUSÉ : ';
+
+    /** Taille maximale du champ libelle de la table lignefraishorsforfait */
+    public const TAILLE_MAX_LIBELLE = 30;
+
     /** Retourne les informations d'un utilisateur 
      * 
      * @param string $login Le login de l'utilisateur
@@ -85,7 +91,7 @@ class GsbModel extends Model
     public function get_les_infos_ficheFrais(int $idFiche)
     {
         return $this->db->table('fichefrais')
-            ->select('fichefrais.idFiche, fichefrais.idVisiteur, fichefrais.idEtat, fichefrais.dateModif, fichefrais.nbJustificatifs, fichefrais.montantValide, etatfrais.libelle')
+            ->select('fichefrais.idFiche, fichefrais.idVisiteur, fichefrais.annee, fichefrais.mois, fichefrais.idEtat, fichefrais.dateModif, fichefrais.nbJustificatifs, fichefrais.montantValide, etatfrais.libelle')
             ->join('etatfrais', 'fichefrais.idEtat = etatfrais.idetat')
             ->where('fichefrais.idFiche', $idFiche)
             ->get()
@@ -337,5 +343,184 @@ class GsbModel extends Model
         return $this->db->table('utilisateur')
             ->where('idUtilisateur', $idUtilisateur)
             ->update(['mdp' => $nouveauMdp, 'dateModifMdp' => date('Y-m-d')]);
+    }
+
+    /** Visiteurs ayant au moins une fiche de frais dans un état donné
+     * 
+     * @param string $idEtat L'identifiant de l'état des fiches de frais
+     * 
+     * @return array Les visiteurs (idUtilisateur, nomComplet) triés par nom
+    */
+    public function get_les_visiteurs_by_etat(string $idEtat): array
+    {
+        return $this->db->table('fichefrais')
+            ->select('utilisateur.idUtilisateur, CONCAT(utilisateur.nom, " ", utilisateur.prenom) AS nomComplet')
+            ->distinct()
+            ->join('utilisateur', 'fichefrais.idVisiteur = utilisateur.idUtilisateur')
+            ->where('fichefrais.idEtat', $idEtat)
+            ->orderBy('nomComplet', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
+
+    /** Fiches d'un visiteur dans un état donné (du mois le plus récent au plus ancien)
+     * 
+     * @param string $idVisiteur L'identifiant du visiteur
+     * @param string $idEtat L'identifiant de l'état des fiches de frais
+     * 
+     * @return array Les fiches (idFiche, annee, mois)
+    */
+    public function get_les_fiches_by_visiteur_etat(string $idVisiteur, string $idEtat): array
+    {
+        return $this->db->table('fichefrais')
+            ->select('idFiche, annee, mois')
+            ->where('idVisiteur', $idVisiteur)
+            ->where('idEtat', $idEtat)
+            ->orderBy('annee', 'DESC')
+            ->orderBy('mois', 'DESC')
+            ->get()
+            ->getResultArray();
+    }
+
+    /** Retourne une ligne de frais hors forfait
+     * 
+     * @param int $idLigne L'identifiant de la ligne de frais hors forfait
+     * 
+     * @return array|null La ligne ou null si non trouvée
+    */
+    public function get_ligne_frais_hors_forfait(int $idLigne)
+    {
+        return $this->db->table('lignefraishorsforfait')
+            ->where('idLigneFHF', $idLigne)
+            ->get()
+            ->getRowArray();
+    }
+
+    /** Indique si un libellé de frais hors forfait correspond à un frais refusé
+     * 
+     * @param string|null $libelle Le libellé du frais hors forfait
+     * 
+     * @return bool True si le libellé commence par le préfixe de refus
+    */
+    public function est_frais_refuse(?string $libelle): bool
+    {
+        return str_starts_with((string) $libelle, self::PREFIXE_REFUS);
+    }
+
+    /** Refuse un frais hors forfait : ajoute "REFUSÉ : " au début du libellé
+     * (texte tronqué à la taille maximale du champ libelle)
+     * 
+     * @param int $idLigne L'identifiant de la ligne de frais hors forfait
+     * 
+     * @return bool True si la mise à jour a réussi, false sinon
+    */
+    public function refuser_frais_hors_forfait(int $idLigne): bool
+    {
+        $ligne = $this->get_ligne_frais_hors_forfait($idLigne);
+        if ($ligne === null || $this->est_frais_refuse($ligne['libelle'])) {
+            return false;
+        }
+        $libelle = mb_substr(self::PREFIXE_REFUS . $ligne['libelle'], 0, self::TAILLE_MAX_LIBELLE, 'UTF-8');
+        return $this->db->table('lignefraishorsforfait')
+            ->update(['libelle' => $libelle], ['idLigneFHF' => $idLigne]);
+    }
+
+    /** Crée une fiche de frais "Saisie en cours" (CR) avec toutes les quantités forfaitisées à 0
+     * 
+     * @param string $idVisiteur L'identifiant du visiteur
+     * @param int $annee L'année
+     * @param int $mois Le mois
+     * 
+     * @return int L'identifiant de la fiche créée (0 en cas d'échec)
+    */
+    public function creer_fiche_vide(string $idVisiteur, int $annee, int $mois): int
+    {
+        $this->db->transStart();
+        $this->db->table('fichefrais')->insert([
+            'idVisiteur' => $idVisiteur,
+            'annee' => $annee,
+            'mois' => $mois,
+            'nbJustificatifs' => 0,
+            'montantValide' => 0,
+            'dateModif' => date('Y-m-d'),
+            'idEtat' => 'CR'
+        ]);
+        $idFiche = (int) $this->db->insertID();
+        foreach ($this->get_les_id_frais_forfait() as $unIdFraisForfait) {
+            $this->db->table('lignefraisforfait')->insert([
+                'idFiche' => $idFiche,
+                'idFraisForfait' => $unIdFraisForfait['idfraisforfait'],
+                'quantite' => 0
+            ]);
+        }
+        $this->db->transComplete();
+        return $this->db->transStatus() ? $idFiche : 0;
+    }
+
+    /** Reporte un frais hors forfait sur la fiche du mois indiqué : la ligne quitte la fiche courante.
+     * Si la fiche du mois n'existe pas, elle est créée (état CR, quantités à 0).
+     * 
+     * @param int $idLigne L'identifiant de la ligne de frais hors forfait
+     * @param string $idVisiteur L'identifiant du visiteur
+     * @param int $annee L'année de la fiche de destination
+     * @param int $mois Le mois de la fiche de destination
+     * 
+     * @return bool True si le report a réussi, false sinon
+    */
+    public function reporter_frais_hors_forfait(int $idLigne, string $idVisiteur, int $annee, int $mois): bool
+    {
+        $this->db->transStart();
+        $ficheSuivante = $this->get_id_ficheFrais($idVisiteur, $annee, $mois);
+        $idFicheSuivante = $ficheSuivante !== null
+            ? (int) $ficheSuivante['idFiche']
+            : $this->creer_fiche_vide($idVisiteur, $annee, $mois);
+        if ($idFicheSuivante > 0) {
+            $this->db->table('lignefraishorsforfait')
+                ->update(['idFiche' => $idFicheSuivante], ['idLigneFHF' => $idLigne]);
+        }
+        $this->db->transComplete();
+        return $this->db->transStatus() && $idFicheSuivante > 0;
+    }
+
+    /** Calcule le montant à rembourser : frais forfaitisés + frais hors forfait non refusés
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * 
+     * @return float Le montant validé
+    */
+    public function calculer_montant_valide(int $idFiche): float
+    {
+        $forfait = $this->db->table('lignefraisforfait')
+            ->select('COALESCE(SUM(lignefraisforfait.quantite * fraisforfait.montant), 0) AS total')
+            ->join('fraisforfait', 'fraisforfait.idfraisforfait = lignefraisforfait.idFraisForfait')
+            ->where('lignefraisforfait.idFiche', $idFiche)
+            ->get()
+            ->getRowArray();
+        $total = (float) $forfait['total'];
+
+        foreach ($this->get_les_frais_hors_forfait($idFiche) as $ligne) {
+            if (!$this->est_frais_refuse($ligne['libelle'])) {
+                $total += (float) $ligne['montant'];
+            }
+        }
+        return round($total, 2);
+    }
+
+    /** Valide une fiche clôturée : calcule le montant validé, passe l'état à VA et met à jour la date de modification
+     * 
+     * @param int $idFiche L'identifiant de la fiche de frais
+     * 
+     * @return bool True si la validation a réussi, false sinon
+    */
+    public function valider_fiche_frais(int $idFiche): bool
+    {
+        $montant = $this->calculer_montant_valide($idFiche);
+        $this->db->transStart();
+        $this->db->table('fichefrais')->update(
+            ['montantValide' => $montant, 'idEtat' => 'VA', 'dateModif' => date('Y-m-d')],
+            ['idFiche' => $idFiche, 'idEtat' => 'CL']
+        );
+        $this->db->transComplete();
+        return $this->db->transStatus();
     }
 }
