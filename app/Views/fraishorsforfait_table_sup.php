@@ -14,7 +14,7 @@
             <td class="libelle"><?= esc($unfhf['libelle']) ?></td>
             <td class="montant"><?= esc($unfhf['montantFormate']) ?></td>
             <td>
-                <a href="<?= site_url('gererfrais/supp_fraishorsforfait/' . $unfhf['idLigneFHF']) ?>" 
+                <a href="<?= site_url('Gererfrais/supp_fraishorsforfait/' . $unfhf['idLigneFHF']) ?>" 
                    onclick="return confirm('Voulez-vous vraiment supprimer ce frais ?');">
                     <img src="<?= base_url('assets/images/delete.png') ?>" alt="Supprimer" />
                 </a>
