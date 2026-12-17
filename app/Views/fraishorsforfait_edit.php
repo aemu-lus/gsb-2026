@@ -4,7 +4,7 @@ $validation = session('validation');
 
 <h4>Nouvel élément hors forfait</h4>
 
-<?= form_open('gererfrais/creation_fraishorsforfait') ?>
+<?= form_open('Gererfrais/creation_fraishorsforfait') ?>
 
 <div class="corpsForm">
 

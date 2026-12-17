@@ -1,7 +1,7 @@
 <?php helper('form');
 ?>
 
-<?= form_open($actionForfait ?? 'gererfrais/maj_fraisforfait') ?>
+<?= form_open($actionForfait ?? 'Gererfrais/maj_fraisforfait') ?>
 
 <div class="corpsForm">
     <?php foreach ($fraisforfait as $unff): ?>

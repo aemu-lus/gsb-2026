@@ -315,12 +315,12 @@ class GsbModel extends Model
      * 
      * @param int $idFiche L'identifiant de la fiche de frais
      * @param string $libelle Le libellé du frais hors forfait
-     * @param DateTime $date La date du frais hors forfait
+     * @param string $date La date du frais hors forfait
      * @param float $montant Le montant du frais hors forfait
      * 
      * @return bool True si la création a réussi, false sinon
     */
-    public function creer_nouveau_frais_hors_forfait(int $idFiche, string $libelle, DateTime $date, float $montant)
+    public function creer_nouveau_frais_hors_forfait(int $idFiche, string $libelle, string $date, float $montant)
     {
         $resultat = $this->db->table('lignefraishorsforfait')->insert([
             'idFiche' => $idFiche,
