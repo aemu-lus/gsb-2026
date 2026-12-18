@@ -25,7 +25,6 @@ $routes->get('Rembourserfrais/(:segment)', 'Rembourserfrais::index/$1');
 $routes->post('Rembourserfrais/rembourser/(:segment)', 'Rembourserfrais::rembourser/$1');
 
 $routes->get('Validerfrais', 'Validerfrais::index');
-$routes->post('Validerfrais/visiteur', 'Validerfrais::selectionner_visiteur');
 $routes->post('Validerfrais/mois', 'Validerfrais::selectionner_mois');
 $routes->get('Validerfrais/fiche/(:num)', 'Validerfrais::fiche/$1');
 $routes->post('Validerfrais/maj_fraisforfait/(:num)', 'Validerfrais::maj_fraisforfait/$1');

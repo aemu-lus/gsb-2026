@@ -56,7 +56,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étapes 1 et 2 : propose de choisir le visiteur puis le mois.
+     * Étapes 1 et 2 : propose de choisir en une seule fois le visiteur et le mois.
      *
      * @return \CodeIgniter\HTTP\Response|string La page de sélection de la fiche à valider.
      */
@@ -65,23 +65,11 @@ class Validerfrais extends BaseController
         if ($redirection = $this->verifier_acces()) {
             return $redirection;
         }
-        return $this->afficher_selection(null);
+        return $this->afficher_selection();
     }
 
     /**
-     * Le comptable a choisi un visiteur : on affiche la liste de ses mois à valider.
-     */
-    public function selectionner_visiteur()
-    {
-        if ($redirection = $this->verifier_acces()) {
-            return $redirection;
-        }
-        $idVisiteur = (string) $this->request->getPost('lstVisiteur');
-        return $this->afficher_selection($idVisiteur !== '' ? $idVisiteur : null);
-    }
-
-    /**
-     * Étape 3 : le comptable a choisi un mois, on affiche le détail de la fiche.
+     * Étape 3 : le comptable a choisi un visiteur et un mois, on affiche le détail de la fiche.
      */
     public function selectionner_mois()
     {
@@ -170,7 +158,7 @@ class Validerfrais extends BaseController
         if ($this->gsb_model->est_frais_refuse($ligne['libelle'])) {
             return $retour->with('erreurs', 'Ce frais hors forfait est déjà refusé.');
         }
-        if ($this->gsb_model->refuser_frais_hors_forfait($idLigne)) {
+        if ($this->gsb_model->refuser_frais_hors_forfait($ligne)) {
             return $retour->with('infos', 'Le frais hors forfait a bien été refusé.');
         }
         return $retour->with('erreurs', 'Problème lors du refus du frais hors forfait.');
@@ -236,68 +224,54 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Construit la page de sélection du visiteur et du mois.
+     * Construit la page de sélection : une seule liste « Visiteur - mois » des fiches à valider.
      *
-     * @param string|null $idVisiteur Le visiteur déjà choisi (null sinon).
      * @return string La page de sélection.
      */
-    private function afficher_selection(?string $idVisiteur): string
+    private function afficher_selection(): string
     {
         $data = ['titre' => 'Validation des fiches de frais'];
-        $visiteurs = $this->gsb_model->get_les_visiteurs_by_etat('CL');
+        $fiches = $this->gsb_model->get_les_infos_by_etat('CL');
 
-        $html = view('structures/page_entete');
-        if (empty($visiteurs)) {
+        if (empty($fiches)) {
             // Exception 2.a : plus aucune fiche à valider
             $data['infos'][] = 'Toutes les fiches de frais ont été validées.';
-            return $html
-                . view('structures/messages', $data)
-                . view('sommaire')
-                . view('structures/contenu_entete', $data)
-                . view('structures/page_pied');
         }
 
-        $optionsVisiteurs = ['' => '-- Choisir un visiteur --'];
-        foreach ($visiteurs as $unVisiteur) {
-            $optionsVisiteurs[$unVisiteur['idUtilisateur']] = $unVisiteur['nomComplet'];
-        }
-        if (!isset($optionsVisiteurs[$idVisiteur ?? ''])) {
-            $idVisiteur = null;
-        }
-
-        $html .= view('structures/messages', $data)
+        $html = view('structures/page_entete')
+            . view('structures/messages', $data)
             . view('sommaire')
             . view('structures/contenu_entete', $data);
-
-        // Choix du visiteur
-        $html .= view('structures/souscontenu_entete', ['sc_titre' => 'Visiteur à sélectionner :'])
-            . view('liste_deroulante', [
-                'lst_action' => 'Validerfrais/visiteur',
-                'lst_id' => 'lstVisiteur',
-                'lst_label' => 'Visiteur',
-                'lst_contenu' => $optionsVisiteurs,
-                'lst_select' => $idVisiteur ?? '',
-            ])
-            . view('structures/souscontenu_pied');
-
-        // Choix du mois (une fois le visiteur connu)
-        if ($idVisiteur !== null) {
-            $optionsMois = ['' => '-- Choisir un mois --'];
-            foreach ($this->gsb_model->get_les_fiches_by_visiteur_etat($idVisiteur, 'CL') as $uneFiche) {
-                $optionsMois[$uneFiche['idFiche']] = $this->gsb_lib->get_nom_mois((int) $uneFiche['mois']) . ' ' . (int) $uneFiche['annee'];
-            }
-            $html .= view('structures/souscontenu_entete', ['sc_titre' => 'Mois à sélectionner :'])
-                . view('liste_deroulante', [
-                    'lst_action' => 'Validerfrais/mois',
-                    'lst_id' => 'lstMois',
-                    'lst_label' => 'Mois',
-                    'lst_contenu' => $optionsMois,
-                    'lst_select' => '',
-                ])
-                . view('structures/souscontenu_pied');
+        if (empty($fiches)) {
+            return $html . view('structures/page_pied');
         }
 
-        return $html . view('structures/page_pied');
+        return $html . $this->vue_liste_fiches(null) . view('structures/page_pied');
+    }
+
+    /**
+     * Liste déroulante unique « Visiteur - mois » des fiches à valider.
+     *
+     * @param int|null $idFicheSelectionnee La fiche à présélectionner (null sinon).
+     * @return string Le bloc HTML de la liste.
+     */
+    private function vue_liste_fiches(?int $idFicheSelectionnee): string
+    {
+        $options = ['' => '-- Choisir un visiteur et un mois --'];
+        foreach ($this->gsb_model->get_les_infos_by_etat('CL') as $uneFiche) {
+            $options[$uneFiche['idFiche']] = $uneFiche['nomComplet'] . ' - '
+                . $this->gsb_lib->get_nom_mois((int) $uneFiche['mois']) . ' ' . (int) $uneFiche['annee'];
+        }
+
+        return view('structures/souscontenu_entete', ['sc_titre' => 'Fiche à valider :'])
+            . view('liste_deroulante', [
+                'lst_action' => 'Validerfrais/mois',
+                'lst_id' => 'lstMois',
+                'lst_label' => 'Visiteur - mois',
+                'lst_contenu' => $options,
+                'lst_select' => (string) $idFicheSelectionnee,
+            ])
+            . view('structures/souscontenu_pied');
     }
 
     /**
@@ -335,6 +309,7 @@ class Validerfrais extends BaseController
             . view('structures/messages')
             . view('sommaire')
             . view('structures/contenu_entete', $data)
+            . $this->vue_liste_fiches($idFiche)
             . view('structures/souscontenu_entete', $data)
             . view('fraisforfait_edit', $data)
             . view('structures/souscontenu_pied')

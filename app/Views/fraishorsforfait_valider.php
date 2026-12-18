@@ -3,12 +3,13 @@
         <th class="date">Date</th>
         <th class="libelle">Libellé</th>
         <th class="montant">Montant</th>
-        <th>Action</th>
+        <th>Refuser</th>
+        <th>Reporter</th>
     </tr>
 
     <?php if (empty($fraishorsforfait)): ?>
         <tr>
-            <td colspan="4">Aucun élément hors forfait sur cette fiche.</td>
+            <td colspan="5">Aucun élément hors forfait sur cette fiche.</td>
         </tr>
     <?php endif; ?>
 
@@ -17,18 +18,21 @@
             <td><?= esc($unfhf['dateFraisFR']) ?></td>
             <td class="libelle"><?= esc($unfhf['libelle']) ?></td>
             <td class="montant"><?= esc($unfhf['montantFormate']) ?></td>
-            <td>
-                <?php if (!$unfhf['refuse']): ?>
-                    <?= form_open('Validerfrais/refuser/' . $unfhf['idLigneFHF'], ['style' => 'display:inline']) ?>
+            <?php if (!$unfhf['refuse']): ?>
+                <td>
+                    <?= form_open('Validerfrais/refuser/' . $unfhf['idLigneFHF']) ?>
                         <?= form_submit('btnRefuser', 'Refuser', ['class' => 'bouton']) ?>
                     <?= form_close() ?>
-                    <?= form_open('Validerfrais/reporter/' . $unfhf['idLigneFHF'], ['style' => 'display:inline']) ?>
+                </td>
+                <td>
+                    <?= form_open('Validerfrais/reporter/' . $unfhf['idLigneFHF']) ?>
                         <?= form_submit('btnReporter', 'Reporter', ['class' => 'bouton']) ?>
                     <?= form_close() ?>
-                <?php else: ?>
-                    Refusé
-                <?php endif; ?>
-            </td>
+                </td>
+            <?php else: ?>
+                <td>Refusé</td>
+                <td></td>
+            <?php endif; ?>
         </tr>
     <?php endforeach; ?>
 </table>

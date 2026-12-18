@@ -4,6 +4,7 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 use App\Libraries\Gsb_lib;
+use DateTime;
 
 class GsbModel extends Model
 {
@@ -314,19 +315,19 @@ class GsbModel extends Model
      * 
      * @param int $idFiche L'identifiant de la fiche de frais
      * @param string $libelle Le libellé du frais hors forfait
-     * @param string $date La date du frais hors forfait
+     * @param DateTime $date La date du frais hors forfait
      * @param float $montant Le montant du frais hors forfait
      * 
      * @return bool True si la création a réussi, false sinon
     */
-    public function creer_nouveau_frais_hors_forfait(int $idFiche, string $libelle, string $date, float $montant)
+    public function creer_nouveau_frais_hors_forfait(int $idFiche, string $libelle, DateTime $date, float $montant)
     {
-        return $this->db->table('lignefraishorsforfait')->insert([
-        'idFiche' => $idFiche,
-        'libelle' => $libelle,
-        'dateFrais' => $date,
-        'montant' => $montant
-    ]);
+        $resultat = $this->db->table('lignefraishorsforfait')->insert([
+            'idFiche' => $idFiche,
+            'libelle' => $libelle,
+            'dateFrais' => $date,
+            'montant' => $montant
+        ]);
         return $resultat;
     }
 
@@ -342,43 +343,6 @@ class GsbModel extends Model
         return $this->db->table('utilisateur')
             ->where('idUtilisateur', $idUtilisateur)
             ->update(['mdp' => $nouveauMdp, 'dateModifMdp' => date('Y-m-d')]);
-    }
-
-    /** Visiteurs ayant au moins une fiche de frais dans un état donné
-     * 
-     * @param string $idEtat L'identifiant de l'état des fiches de frais
-     * 
-     * @return array Les visiteurs (idUtilisateur, nomComplet) triés par nom
-    */
-    public function get_les_visiteurs_by_etat(string $idEtat): array
-    {
-        return $this->db->table('fichefrais')
-            ->select('utilisateur.idUtilisateur, CONCAT(utilisateur.nom, " ", utilisateur.prenom) AS nomComplet')
-            ->distinct()
-            ->join('utilisateur', 'fichefrais.idVisiteur = utilisateur.idUtilisateur')
-            ->where('fichefrais.idEtat', $idEtat)
-            ->orderBy('nomComplet', 'ASC')
-            ->get()
-            ->getResultArray();
-    }
-
-    /** Fiches d'un visiteur dans un état donné (du mois le plus récent au plus ancien)
-     * 
-     * @param string $idVisiteur L'identifiant du visiteur
-     * @param string $idEtat L'identifiant de l'état des fiches de frais
-     * 
-     * @return array Les fiches (idFiche, annee, mois)
-    */
-    public function get_les_fiches_by_visiteur_etat(string $idVisiteur, string $idEtat): array
-    {
-        return $this->db->table('fichefrais')
-            ->select('idFiche, annee, mois')
-            ->where('idVisiteur', $idVisiteur)
-            ->where('idEtat', $idEtat)
-            ->orderBy('annee', 'DESC')
-            ->orderBy('mois', 'DESC')
-            ->get()
-            ->getResultArray();
     }
 
     /** Retourne une ligne de frais hors forfait
@@ -409,19 +373,15 @@ class GsbModel extends Model
     /** Refuse un frais hors forfait : ajoute "REFUSÉ : " au début du libellé
      * (texte tronqué à la taille maximale du champ libelle)
      * 
-     * @param int $idLigne L'identifiant de la ligne de frais hors forfait
+     * @param array $ligne La ligne de frais hors forfait (déjà contrôlée par le contrôleur)
      * 
      * @return bool True si la mise à jour a réussi, false sinon
     */
-    public function refuser_frais_hors_forfait(int $idLigne): bool
+    public function refuser_frais_hors_forfait(array $ligne): bool
     {
-        $ligne = $this->get_ligne_frais_hors_forfait($idLigne);
-        if ($ligne === null || $this->est_frais_refuse($ligne['libelle'])) {
-            return false;
-        }
         $libelle = mb_substr(self::PREFIXE_REFUS . $ligne['libelle'], 0, self::TAILLE_MAX_LIBELLE, 'UTF-8');
         return $this->db->table('lignefraishorsforfait')
-            ->update(['libelle' => $libelle], ['idLigneFHF' => $idLigne]);
+            ->update(['libelle' => $libelle], ['idLigneFHF' => $ligne['idLigneFHF']]);
     }
 
     /** Crée une fiche de frais "Saisie en cours" (CR) avec toutes les quantités forfaitisées à 0
@@ -513,13 +473,9 @@ class GsbModel extends Model
     */
     public function valider_fiche_frais(int $idFiche): bool
     {
-        $montant = $this->calculer_montant_valide($idFiche);
-        $this->db->transStart();
-        $this->db->table('fichefrais')->update(
-            ['montantValide' => $montant, 'idEtat' => 'VA', 'dateModif' => date('Y-m-d')],
+        return $this->db->table('fichefrais')->update(
+            ['montantValide' => $this->calculer_montant_valide($idFiche), 'idEtat' => 'VA', 'dateModif' => date('Y-m-d')],
             ['idFiche' => $idFiche, 'idEtat' => 'CL']
         );
-        $this->db->transComplete();
-        return $this->db->transStatus();
     }
 }
