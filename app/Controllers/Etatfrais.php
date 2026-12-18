@@ -49,17 +49,17 @@ class Etatfrais extends BaseController
     /** Traitement commun pour affichage de la page */
     private function commun()
     {
+        $les_anneemois = $this->gsb_model->get_les_mois_disponibles($this->id_visiteur);
+        if (count($les_anneemois) === 0) {
+            return redirect()->back()->withInput()->with('erreurs', "Aucune fiche de frais n'a été saisie pour ce visiteur");
+        }
+
         echo view('structures/page_entete');
         echo view('structures/messages');
         echo view('sommaire');
 
         $data['titre'] = "Mes fiches de frais";
         echo view('structures/contenu_entete', $data);
-
-        $les_anneemois = $this->gsb_model->get_les_mois_disponibles($this->id_visiteur);
-        if (count($les_anneemois) == 0) {
-            return redirect()->back()->withInput()->with('erreurs', "Aucune fiche de frais n'a été saisie pour ce visiteur");
-        }
 
         if (!isset($this->annee_mois)) {
             $this->annee_mois = $les_anneemois[0]['anneemois'];
@@ -91,10 +91,19 @@ class Etatfrais extends BaseController
         $this->id_fiche = $fiche['idFiche'];
         $detailFiche = $this->gsb_model->get_les_infos_ficheFrais($this->id_fiche);
         $detailFiche['dateModifFr'] = $this->gsb_lib->date_vers_francais($detailFiche['dateModif']);
-        $detailFiche['montantFormate'] = $this->gsb_lib->format_montant($detailFiche['montantValide']);
+
+        $etat = $detailFiche['idEtat'] ?? '';
+        if (in_array($etat, ['VA', 'RB'], true)) {
+            $montant = $detailFiche['montantValide'];
+            $data['titreMontant'] = 'Montant validé';
+        } else {
+            $montant = $this->gsb_model->calculer_montant_valide((int) $this->id_fiche);
+            $data['titreMontant'] = 'Montant estimé';
+        }
+        $detailFiche['montantFormate'] = $this->gsb_lib->format_montant($montant);
+
         $data['fiche'] = $detailFiche;
         $data['idFiche'] = $this->id_fiche;
-        $data['titreMontant'] = 'Montant validé';
         echo view('etat_fiche', $data);
 
         $data['fraisforfait'] = $this->gsb_model->get_les_frais_forfait($this->id_fiche);
