@@ -4,7 +4,6 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 use App\Libraries\Gsb_lib;
-use DateTime;
 
 class GsbModel extends Model
 {
@@ -322,12 +321,12 @@ class GsbModel extends Model
     */
     public function creer_nouveau_frais_hors_forfait(int $idFiche, string $libelle, string $date, float $montant)
     {
-        $resultat = $this->db->table('lignefraishorsforfait')->insert([
-            'idFiche' => $idFiche,
-            'libelle' => $libelle,
-            'dateFrais' => $date,
-            'montant' => $montant
-        ]);
+        return $this->db->table('lignefraishorsforfait')->insert([
+        'idFiche' => $idFiche,
+        'libelle' => $libelle,
+        'dateFrais' => $date,
+        'montant' => $montant
+    ]);
         return $resultat;
     }
 
