@@ -94,6 +94,7 @@ class Etatfrais extends BaseController
         $detailFiche['montantFormate'] = $this->gsb_lib->format_montant($detailFiche['montantValide']);
         $data['fiche'] = $detailFiche;
         $data['idFiche'] = $this->id_fiche;
+        $data['titreMontant'] = 'Montant validé';
         echo view('etat_fiche', $data);
 
         $data['fraisforfait'] = $this->gsb_model->get_les_frais_forfait($this->id_fiche);

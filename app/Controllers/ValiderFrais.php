@@ -256,6 +256,7 @@ class Validerfrais extends BaseController
         $fiche['montantFormate'] = $this->gsb_lib->format_montant($this->gsb_model->calculer_montant_valide($idFiche));
 
 
+
         $listeFraisHorsForfait = $this->gsb_model->get_les_frais_hors_forfait($idFiche);
         foreach ($listeFraisHorsForfait as &$fraisHF) {
             $fraisHF['dateFraisFR'] = $this->gsb_lib->date_vers_francais($fraisHF['dateFrais']);
@@ -273,6 +274,7 @@ class Validerfrais extends BaseController
             'actionForfait' => 'Validerfrais/maj_fraisforfait/' . $idFiche,
             'libelleBoutonForfait' => 'Actualiser',
             'fraishorsforfait' => $listeFraisHorsForfait,
+            'titreMontant' => 'Montant à valider',
         ];
 
         return view('structures/page_entete')
@@ -281,7 +283,7 @@ class Validerfrais extends BaseController
             . view('structures/contenu_entete', $data)
             . $this->vue_liste_fiches($idFiche)
             . view('structures/souscontenu_entete', $data)
-            . view('valider_remboursement', $data)
+            . view('etat_fiche', $data)
             . view('fraisforfait_edit', $data)
             . view('structures/souscontenu_pied')
             . view('structures/souscontenu_entete', ['sc_titre' => 'Eléments hors forfait'])
