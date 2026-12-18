@@ -13,6 +13,7 @@ class Changermdp extends BaseController
         helper(['url', 'form']); // helpers URL et form
         $this->gsb_model = new GsbModel();
     }
+
     /**
      * Affiche la page de changement de mot de passe.
      *
@@ -20,9 +21,10 @@ class Changermdp extends BaseController
      */
     public function index()
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
         }
+
         $data = [
             'titre' => 'Changer de mot de passe',
             'sc_titre' => 'Changer de mot de passe',
@@ -44,6 +46,10 @@ class Changermdp extends BaseController
      */
     public function valider()
     {
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
+        }
+
         $reglesSaisie = [
             'txtAncienMdp' => [
                 'rules' => 'required|min_length[3]',
@@ -101,8 +107,8 @@ class Changermdp extends BaseController
         if ($this->gsb_model->maj_mot_de_passe_utilisateur($utilisateur['idUtilisateur'], $nouveauMdp)) {
             session()->set('mdpPerime', false);
             return redirect()->to('/')->with('infos', 'Mot de passe changé avec succès.');
-        } else {
-            return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
         }
+
+        return redirect()->back()->withInput()->with('erreurs', 'L\'ancien mot de passe est incorrect.');
     }
 }

@@ -7,10 +7,10 @@ use App\Libraries\Gsb_lib;
 
 class Gererfrais extends BaseController
 {
-    private ?string $id_annee;
-    private ?string $id_mois;
-    private ?string $id_fiche;
-    private ?string $id_visiteur;
+    private ?string $id_annee = null;
+    private ?string $id_mois = null;
+    private ?string $id_fiche = null;
+    private ?string $id_visiteur = null;
     protected Gsb_lib $gsb_lib;
     protected GsbModel $gsb_model;
 
@@ -20,7 +20,10 @@ class Gererfrais extends BaseController
 
         $this->gsb_lib = new Gsb_lib();
         $this->gsb_model = new GsbModel();
+    }
 
+    private function initialiser_contexte_fiche(): void
+    {
         $anneemois = $this->gsb_lib->get_annee_mois();
         $this->id_annee = $this->gsb_lib->get_annee_from_anneemois($anneemois);
         $this->id_mois = $this->gsb_lib->get_mois_from_anneemois($anneemois);
@@ -32,17 +35,13 @@ class Gererfrais extends BaseController
         }
     }
 
-    /** Méthode par défaut 
-     * 
-     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
-     * 
-    */
+    /** Méthode par défaut */
     public function index()
     {
-        // Vérifie si l’utilisateur est connecté
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
         }
+        $this->initialiser_contexte_fiche();
 
         $data['infos'] = [];
         if ($this->gsb_model->est_premier_frais_mois($this->id_visiteur, $this->id_annee, $this->id_mois)) {
@@ -60,13 +59,14 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Validation des frais forfaitaires 
-     * 
-     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
-     *
-    */
+    /** Validation des frais forfaitaires */
     public function valider_maj_fraisforfait()
     {
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
+        }
+        $this->initialiser_contexte_fiche();
+
         $lesFrais = $this->request->getPost('lesFrais');
         $resultatOk = $this->gsb_model->maj_frais_forfait($this->id_fiche, $lesFrais);
         if ($resultatOk) {
@@ -77,13 +77,14 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Création d'un nouveau frais hors forfait 
-     * 
-     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
-     * 
-    */
+    /** Création d'un nouveau frais hors forfait */
     public function valider_creation_fraishorsforfait()
     {
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
+        }
+        $this->initialiser_contexte_fiche();
+
         $reglesSaisie = [
             'txtDateHF' => [
                 'rules' => 'required',
@@ -100,7 +101,6 @@ class Gererfrais extends BaseController
         ];
 
         if (!$this->validate($reglesSaisie)) {
-            // Redirection avec input et validation
             return redirect()->back()->withInput()->with('validation', $this->validator);
         }
 
@@ -118,13 +118,14 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Suppression d'un frais hors forfait 
-     * 
-     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
-     *
-    */
+    /** Suppression d'un frais hors forfait */
     public function supprimer_fraishorsforfait($id_fraishorsforfait)
     {
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
+        }
+        $this->initialiser_contexte_fiche();
+
         $suppOk = $this->gsb_model->supprimer_frais_hors_forfait($id_fraishorsforfait);
         if ($suppOk) {
             $data['infos'][] = "La suppression du frais hors-forfait a bien été effectuée";
@@ -134,11 +135,6 @@ class Gererfrais extends BaseController
         return $this->commun($data);
     }
 
-    /** Clôture d'une fiche de frais 
-     * 
-     * @return \CodeIgniter\HTTP\Response|string La vue contenant l'état des frais pour le visiteur connecté.
-     *
-    */
     private function commun($data)
     {
         echo view('structures/page_entete');
@@ -146,12 +142,10 @@ class Gererfrais extends BaseController
         echo view('sommaire');
 
         $date_titre = $this->gsb_lib->get_nom_mois($this->id_mois) . " " . $this->id_annee;
-
         $data['titre'] = "Renseigner ma fiche de frais du mois de " . $date_titre;
 
         echo view('structures/contenu_entete', $data);
 
-        // Frais forfaitisés
         $data['sc_titre'] = 'Eléments forfaitisés';
         echo view('structures/souscontenu_entete', $data);
 
@@ -159,7 +153,6 @@ class Gererfrais extends BaseController
         echo view('fraisforfait_edit', $data);
         echo view('structures/souscontenu_pied');
 
-        // Frais hors forfait
         $data['sc_titre'] = 'Eléments hors forfait';
         echo view('structures/souscontenu_entete', $data);
         $listeFraisHorsForfait = $this->gsb_model->get_les_frais_hors_forfait($this->id_fiche);

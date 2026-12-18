@@ -13,47 +13,31 @@ class Accueil extends BaseController
     /** Méthode par défaut */
     public function index()
     {
-        // Vérifie si l’utilisateur est connecté
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
+        if ($redirection = $this->verifier_acces()) {
+            return $redirection;
         }
 
         $url = 'https://fr.motorsport.com/rss/motogp/news/';
-        $xml =  simplexml_load_file($url);
+        $xml = simplexml_load_file($url);
 
-
-        $tableau = array();
+        $tableau = [];
         $i = 0;
         foreach ($xml->channel->item as $item) {
-            $lien = $item->link;
-            $titre = $item->title;
-            $desc = $item->description;
-            $cate = $item->category;
-            $date = $item->pubDate;
-            $img = $item->enclosure['url'];
-            $tableau[$i] = array(
-                'title' => $titre,
-                'link' => $lien,
-                'description' => $desc,
-                'category' => $cate,
-                'pubDate' => $date,
-                'image' => $img
-                // 'description' => $xml->channel->item->description, 
-                // 'category' => $xml->channel->item->category,
-                // 'pubDate' => $xml->channel->item->pubDate
-            );
+            $tableau[$i] = [
+                'title' => $item->title,
+                'link' => $item->link,
+                'description' => $item->description,
+                'category' => $item->category,
+                'pubDate' => $item->pubDate,
+                'image' => $item->enclosure['url'],
+            ];
             $i++;
         }
 
         $data = [
             'titre' => "Bienvenue sur l'intranet GSB",
             'rss' => $tableau,
-            //'menuItems' => 
-            
         ];
-
-
-
 
         return view('structures/page_entete')
             . view('structures/messages')

@@ -5,6 +5,7 @@ namespace App\Controllers;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
+use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
@@ -38,21 +39,29 @@ abstract class BaseController extends Controller
     protected $helpers = [];
 
     /**
-     * Be sure to declare properties for any property fetch you initialized.
-     * The creation of dynamic property is deprecated in PHP 8.2.
-     */
-    // protected $session;
-
-    /**
      * @return void
      */
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
     {
-        // Do Not Edit This Line
         parent::initController($request, $response, $logger);
+    }
 
-        // Preload any models, libraries, etc, here.
+    /**
+     * Vérifie que l'utilisateur est connecté et, si précisé, qu'il possède l'un des rôles autorisés.
+     *
+     * @param list<string>|null $rolesAutorises Rôles autorisés (null = tout utilisateur connecté).
+     * @return RedirectResponse|null Une redirection si l'accès est refusé, null sinon.
+     */
+    protected function verifier_acces(?array $rolesAutorises = null): ?RedirectResponse
+    {
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/');
+        }
 
-        // E.g.: $this->session = service('session');
+        if ($rolesAutorises !== null && !in_array(session()->get('role'), $rolesAutorises, true)) {
+            return redirect()->to('/Accueil')->with('erreurs', 'Cette page est réservée aux comptables.');
+        }
+
+        return null;
     }
 }

@@ -19,22 +19,6 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Vérifie que l'utilisateur est connecté et qu'il est comptable.
-     *
-     * @return RedirectResponse|null Une redirection si l'accès est refusé, null sinon.
-     */
-    private function verifier_acces(): ?RedirectResponse
-    {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
-        }
-        if (session()->get('role') !== 'Comptable') {
-            return redirect()->to('/Accueil')->with('erreurs', 'Cette page est réservée aux comptables.');
-        }
-        return null;
-    }
-
-    /**
      * Retourne la fiche si elle existe et est à l'état "Saisie clôturée" (CL), null sinon.
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
@@ -56,24 +40,24 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * propose de choisir en une seule fois le visiteur et le mois.
+     * Étapes 1 et 2 : propose de choisir en une seule fois le visiteur et le mois.
      *
      * @return \CodeIgniter\HTTP\Response|string La page de sélection de la fiche à valider.
      */
     public function index()
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         return $this->afficher_selection();
     }
 
     /**
-     * le comptable a choisi un visiteur et un mois, on affiche le détail de la fiche.
+     * Étape 3 : le comptable a choisi un visiteur et un mois, on affiche le détail de la fiche.
      */
     public function selectionner_mois()
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         $idFiche = (string) $this->request->getPost('lstMois');
@@ -84,13 +68,13 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * affiche le détail de la fiche (frais forfaitisés et hors forfait).
+     * Étape 4 : affiche le détail de la fiche (frais forfaitisés et hors forfait).
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
      */
     public function fiche(int $idFiche)
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         $fiche = $this->get_fiche_a_valider($idFiche);
@@ -101,13 +85,13 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * actualise les quantités des frais forfaitisés.
+     * Étapes 5 et 6 : actualise les quantités des frais forfaitisés.
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
      */
     public function maj_fraisforfait(int $idFiche)
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         if ($this->get_fiche_a_valider($idFiche) === null) {
@@ -140,13 +124,13 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * refuse un frais hors forfait (« REFUSÉ : » ajouté au début du libellé).
+     * Étapes 7 et 8 : refuse un frais hors forfait (« REFUSÉ : » ajouté au début du libellé).
      *
      * @param int $idLigne L'identifiant de la ligne de frais hors forfait.
      */
     public function refuser_fraishorsforfait(int $idLigne)
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         $ligne = $this->gsb_model->get_ligne_frais_hors_forfait($idLigne);
@@ -165,14 +149,14 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * reporte un frais hors forfait sur la fiche du mois suivant
+     * Exception 7.a / 8.a : reporte un frais hors forfait sur la fiche du mois suivant
      * (créée si elle n'existe pas encore).
      *
      * @param int $idLigne L'identifiant de la ligne de frais hors forfait.
      */
     public function reporter_fraishorsforfait(int $idLigne)
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         $ligne = $this->gsb_model->get_ligne_frais_hors_forfait($idLigne);
@@ -203,13 +187,13 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * valide la fiche (état VA, montant validé et date de modification mis à jour).
+     * Étapes 9 et 10 : valide la fiche (état VA, montant validé et date de modification mis à jour).
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
      */
     public function valider(int $idFiche)
     {
-        if ($redirection = $this->verifier_acces()) {
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
             return $redirection;
         }
         if ($this->get_fiche_a_valider($idFiche) === null) {
@@ -223,18 +207,12 @@ class Validerfrais extends BaseController
             ->with('erreurs', 'Problème lors de la validation de la fiche de frais.');
     }
 
-    /**
-     * Construit la page de sélection : une seule liste « Visiteur - mois » des fiches à valider.
-     *
-     * @return string La page de sélection.
-     */
     private function afficher_selection(): string
     {
         $data = ['titre' => 'Validation des fiches de frais'];
         $fiches = $this->gsb_model->get_les_infos_by_etat('CL');
 
         if (empty($fiches)) {
-            // Exception 2.a : plus aucune fiche à valider
             $data['infos'][] = 'Toutes les fiches de frais ont été validées.';
         }
 
@@ -249,12 +227,6 @@ class Validerfrais extends BaseController
         return $html . $this->vue_liste_fiches(null) . view('structures/page_pied');
     }
 
-    /**
-     * Liste déroulante unique « Visiteur - mois » des fiches à valider.
-     *
-     * @param int|null $idFicheSelectionnee La fiche à présélectionner (null sinon).
-     * @return string Le bloc HTML de la liste.
-     */
     private function vue_liste_fiches(?int $idFicheSelectionnee): string
     {
         $options = ['' => '-- Choisir un visiteur et un mois --'];
@@ -274,17 +246,15 @@ class Validerfrais extends BaseController
             . view('structures/souscontenu_pied');
     }
 
-    /**
-     * Construit la page de détail d'une fiche à valider.
-     *
-     * @param array $fiche Les informations de la fiche (get_les_infos_ficheFrais).
-     * @return string La page de détail.
-     */
     private function afficher_fiche(array $fiche): string
     {
         $idFiche = (int) $fiche['idFiche'];
         $visiteur = $this->gsb_model->get_detail_utilisateur($fiche['idVisiteur']);
         $periode = $this->gsb_lib->get_nom_mois((int) $fiche['mois']) . ' ' . (int) $fiche['annee'];
+
+        $fiche['dateModifFr'] = $this->gsb_lib->date_vers_francais($fiche['dateModif']);
+        $fiche['montantFormate'] = $this->gsb_lib->format_montant($this->gsb_model->calculer_montant_valide($idFiche));
+
 
         $listeFraisHorsForfait = $this->gsb_model->get_les_frais_hors_forfait($idFiche);
         foreach ($listeFraisHorsForfait as &$fraisHF) {
@@ -311,6 +281,7 @@ class Validerfrais extends BaseController
             . view('structures/contenu_entete', $data)
             . $this->vue_liste_fiches($idFiche)
             . view('structures/souscontenu_entete', $data)
+            . view('valider_remboursement', $data)
             . view('fraisforfait_edit', $data)
             . view('structures/souscontenu_pied')
             . view('structures/souscontenu_entete', ['sc_titre' => 'Eléments hors forfait'])

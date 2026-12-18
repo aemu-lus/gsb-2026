@@ -24,14 +24,13 @@ class Rembourserfiches extends BaseController
      */
     public function index()
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
+            return $redirection;
         }
 
         $lesFiches = $this->gsb_model->get_les_infos_by_etat('VA');
 
         foreach ($lesFiches as &$fiche) {
-            // Pour afficher la période (ex: "Août 2026") plutôt que dateModif si souhaité :
             $fiche['periodeFr'] = $this->gsb_lib->get_nom_mois($fiche['mois']) . ' ' . $fiche['annee'];
             $fiche['dateModifFr'] = $this->gsb_lib->date_vers_francais($fiche['dateModif']);
             $fiche['montantFormate'] = $this->gsb_lib->format_montant($fiche['montantValide']);

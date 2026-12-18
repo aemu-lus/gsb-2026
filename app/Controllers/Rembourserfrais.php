@@ -25,8 +25,8 @@ class Rembourserfrais extends BaseController
      */
     public function index(?string $idFiche = null)
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
+            return $redirection;
         }
 
         if (empty($idFiche)) {
@@ -79,8 +79,8 @@ class Rembourserfrais extends BaseController
      */
     public function rembourser(string $idFiche)
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/');
+        if ($redirection = $this->verifier_acces(['Comptable'])) {
+            return $redirection;
         }
 
         $fiche = $this->gsb_model->get_les_infos_ficheFrais($idFiche);
