@@ -56,7 +56,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étapes 1 et 2 : propose de choisir en une seule fois le visiteur et le mois.
+     * propose de choisir en une seule fois le visiteur et le mois.
      *
      * @return \CodeIgniter\HTTP\Response|string La page de sélection de la fiche à valider.
      */
@@ -69,7 +69,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étape 3 : le comptable a choisi un visiteur et un mois, on affiche le détail de la fiche.
+     * le comptable a choisi un visiteur et un mois, on affiche le détail de la fiche.
      */
     public function selectionner_mois()
     {
@@ -84,7 +84,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étape 4 : affiche le détail de la fiche (frais forfaitisés et hors forfait).
+     * affiche le détail de la fiche (frais forfaitisés et hors forfait).
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
      */
@@ -101,7 +101,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étapes 5 et 6 : actualise les quantités des frais forfaitisés.
+     * actualise les quantités des frais forfaitisés.
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
      */
@@ -140,7 +140,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étapes 7 et 8 : refuse un frais hors forfait (« REFUSÉ : » ajouté au début du libellé).
+     * refuse un frais hors forfait (« REFUSÉ : » ajouté au début du libellé).
      *
      * @param int $idLigne L'identifiant de la ligne de frais hors forfait.
      */
@@ -165,7 +165,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Exception 7.a / 8.a : reporte un frais hors forfait sur la fiche du mois suivant
+     * reporte un frais hors forfait sur la fiche du mois suivant
      * (créée si elle n'existe pas encore).
      *
      * @param int $idLigne L'identifiant de la ligne de frais hors forfait.
@@ -203,7 +203,7 @@ class Validerfrais extends BaseController
     }
 
     /**
-     * Étapes 9 et 10 : valide la fiche (état VA, montant validé et date de modification mis à jour).
+     * valide la fiche (état VA, montant validé et date de modification mis à jour).
      *
      * @param int $idFiche L'identifiant de la fiche de frais.
      */
